@@ -1,0 +1,22 @@
+{
+  "name": "本社と支店の接続",
+  "purpose": "拠点ごとの機器の所属とネットワーク接続を示す。経路に方向のない線を使う。",
+  "tags": "ネットワーク 接続 ネットワーク図 ルーター 拠点 回線 機器 topology network office router LAN VPN",
+  "width": 1000,
+  "height": 288,
+  "background": "#FFFFFF",
+  "nodes": [
+    {"id":"title","shape":"text","label":"本社・支店間のネットワーク","x":32,"y":16,"w":640,"h":40,"style":{"fontSize":20,"fontStyle":1}},
+    {"id":"branch","shape":"zone","label":"支店 LAN","x":32,"y":72,"w":368,"h":184},
+    {"id":"hq","shape":"zone","label":"本社 LAN","x":600,"y":72,"w":368,"h":184},
+    {"id":"client","shape":"net.laptop","label":"支店端末","x":48,"y":60,"w":64,"h":48,"parent":"branch"},
+    {"id":"edge-a","shape":"net.router","label":"ルーター","x":256,"y":60,"w":64,"h":48,"parent":"branch"},
+    {"id":"edge-b","shape":"net.router","label":"ルーター","x":48,"y":60,"w":64,"h":48,"parent":"hq"},
+    {"id":"server","shape":"net.server","label":"業務サーバー","x":256,"y":64,"w":64,"h":40,"parent":"hq"}
+  ],
+  "edges": [
+    {"id":"local-a","source":"client","target":"edge-a","label":"有線 LAN","offset":[0,-14],"kind":"line"},
+    {"id":"vpn","source":"edge-a","target":"edge-b","label":"拠点間 VPN","offset":[0,-14],"kind":"line","style":{"strokeWidth":2}},
+    {"id":"local-b","source":"edge-b","target":"server","label":"有線 LAN","offset":[0,-14],"kind":"line"}
+  ]
+}

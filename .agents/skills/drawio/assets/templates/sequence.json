@@ -1,0 +1,22 @@
+{
+  "name": "注文登録の呼び出し順",
+  "purpose": "参加者ごとにライフラインを並べ、同期呼び出しと応答を時系列に示す。",
+  "tags": "UML シーケンス 通信 時系列 呼び出し 応答 メッセージ API sequence lifeline request response",
+  "width": 784,
+  "height": 456,
+  "background": "#FFFFFF",
+  "nodes": [
+    {"id":"title","shape":"text","label":"注文登録の呼び出し順","x":32,"y":16,"w":640,"h":40,"style":{"fontSize":20,"fontStyle":1}},
+    {"id":"browser","shape":"lifeline","label":"ブラウザ","x":32,"y":72,"w":160,"h":352},
+    {"id":"api","shape":"lifeline","label":"注文 API","x":312,"y":72,"w":160,"h":352},
+    {"id":"store","shape":"lifeline","label":"注文データベース","x":592,"y":72,"w":160,"h":352},
+    {"id":"api-run","shape":"activation","label":"","x":74,"y":96,"w":12,"h":192,"parent":"api"},
+    {"id":"db-run","shape":"activation","label":"","x":74,"y":160,"w":12,"h":64,"parent":"store"}
+  ],
+  "edges": [
+    {"id":"post","source":"browser","target":"api-run","label":"POST /orders","offset":[0,-14],"kind":"call","exit":[0.5,0.27272727],"entry":[0,0]},
+    {"id":"insert","source":"api-run","target":"db-run","label":"注文を追加","offset":[0,-14],"kind":"call","exit":[1,0.333333333],"entry":[0,0]},
+    {"id":"result","source":"db-run","target":"api-run","label":"注文 ID","offset":[0,-14],"kind":"reply","exit":[0,1],"entry":[1,0.666666667]},
+    {"id":"response","source":"api-run","target":"browser","label":"201 Created（注文 ID）","offset":[0,-14],"kind":"reply","exit":[0,1],"entry":[0.5,0.81818182]}
+  ]
+}

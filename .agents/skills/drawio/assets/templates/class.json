@@ -1,0 +1,20 @@
+{
+  "name": "通知処理のクラス設計",
+  "purpose": "責務、操作、インターフェースへの依存と実現の向きを読む。",
+  "tags": "UML クラス図 クラス 設計 インターフェース 実装 実現 依存 操作 メソッド class interface realization dependency",
+  "width": 784,
+  "height": 392,
+  "background": "#FFFFFF",
+  "nodes": [
+    {"id":"title","shape":"text","label":"通知手段の切り替え","x":32,"y":16,"w":640,"h":40,"style":{"fontSize":20,"fontStyle":1}},
+    {"id":"service","shape":"class","label":"通知サービス","x":32,"y":72,"w":224,"rows":["− sender : 通知手段",{"label":"+ notify(message)","style":{"shape":"partialRectangle","top":1,"left":0,"right":0,"bottom":0,"strokeWidth":1,"strokeColor":"#777C78"}}]},
+    {"id":"channel","shape":"class","label":"«interface»\n通知手段","x":392,"y":72,"w":224,"style":{"startSize":64},"rows":["+ send(message)"]},
+    {"id":"email","shape":"class","label":"メール通知","x":256,"y":264,"w":224,"rows":["− address : String",{"label":"+ send(message)","style":{"shape":"partialRectangle","top":1,"left":0,"right":0,"bottom":0,"strokeWidth":1,"strokeColor":"#777C78"}}]},
+    {"id":"app-push","shape":"class","label":"アプリ通知","x":528,"y":264,"w":224,"rows":["− deviceId : String",{"label":"+ send(message)","style":{"shape":"partialRectangle","top":1,"left":0,"right":0,"bottom":0,"strokeWidth":1,"strokeColor":"#777C78"}}]}
+  ],
+  "edges": [
+    {"id":"depends","source":"service","target":"channel","label":"通知を委譲","offset":[0,-14],"kind":"dependency","exit":[1,0.5],"entry":[0,0.5]},
+    {"id":"via-mail","source":"email","target":"channel","kind":"realization","exit":[0.5,0],"entry":[0.25,1],"points":[[368,216],[448,216]]},
+    {"id":"via-push","source":"app-push","target":"channel","kind":"realization","exit":[0.5,0],"entry":[0.75,1],"points":[[640,216],[560,216]]}
+  ]
+}

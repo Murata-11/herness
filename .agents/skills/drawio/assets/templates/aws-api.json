@@ -1,0 +1,25 @@
+{
+  "name": "注文 API と非同期通知",
+  "purpose": "AWS のサービス名を明示し、注文の保存と通知処理へのデータの流れを分けて示す。",
+  "tags": "AWS クラウド 構成図 サーバーレス 非同期 キュー Lambda API Gateway DynamoDB SQS serverless cloud architecture",
+  "width": 1008,
+  "height": 424,
+  "background": "#FFFFFF",
+  "nodes": [
+    {"id":"title","shape":"text","label":"注文の登録と非同期通知","x":32,"y":16,"w":640,"h":40,"style":{"fontSize":20,"fontStyle":1}},
+    {"id":"buyer","shape":"aws.users","label":"購入者","x":40,"y":136,"w":48,"h":48},
+    {"id":"cloud","shape":"aws.group_cloud","label":"AWS Cloud","x":200,"y":72,"w":776,"h":320},
+    {"id":"gateway","shape":"aws.api_gateway","label":"Amazon API Gateway","x":72,"y":64,"w":48,"h":48,"parent":"cloud"},
+    {"id":"register","shape":"aws.lambda","label":"AWS Lambda\n注文登録","x":272,"y":64,"w":48,"h":48,"parent":"cloud"},
+    {"id":"orders","shape":"aws.dynamodb","label":"Amazon DynamoDB","x":648,"y":64,"w":48,"h":48,"parent":"cloud"},
+    {"id":"queue","shape":"aws.sqs","label":"Amazon SQS","x":456,"y":208,"w":48,"h":48,"parent":"cloud"},
+    {"id":"notify","shape":"aws.lambda","label":"AWS Lambda\n通知送信","x":648,"y":208,"w":48,"h":48,"parent":"cloud"}
+  ],
+  "edges": [
+    {"id":"request","source":"buyer","target":"gateway","label":"POST /orders","offset":[-38,-14]},
+    {"id":"invoke","source":"gateway","target":"register","label":"呼び出し","offset":[0,-14]},
+    {"id":"persist","source":"register","target":"orders","label":"注文を保存","offset":[0,-14],"exit":[1,0.5],"entry":[0,0.5]},
+    {"id":"enqueue","source":"register","target":"queue","label":"通知を依頼","offset":[48,8],"kind":"async","exit":[1,0.8],"entry":[0,0.5],"points":[[392,102.4],[392,232]]},
+    {"id":"deliver","source":"queue","target":"notify","label":"通知メッセージ","offset":[0,-14],"kind":"async"}
+  ]
+}

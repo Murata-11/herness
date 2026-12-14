@@ -1,0 +1,28 @@
+{
+  "name": "経費精算の担当と手順",
+  "purpose": "担当部門をまたぐ作業、受け渡し、差し戻しを明示する。",
+  "tags": "担当 責任 部門 引き継ぎ スイムレーン 経費 承認 業務 横断 swimlane handoff workflow",
+  "width": 880,
+  "height": 456,
+  "background": "#FFFFFF",
+  "nodes": [
+    {"id":"title","shape":"text","label":"経費精算の承認手順","x":32,"y":16,"w":640,"h":40,"style":{"fontSize":20,"fontStyle":1}},
+    {"id":"employee","shape":"lane","label":"申請者","x":32,"y":72,"w":272,"h":352,"style":{"horizontal":1,"startSize":36}},
+    {"id":"approver","shape":"lane","label":"承認者","x":304,"y":72,"w":272,"h":352,"style":{"horizontal":1,"startSize":36}},
+    {"id":"accounting","shape":"lane","label":"経理","x":576,"y":72,"w":272,"h":352,"style":{"horizontal":1,"startSize":36}},
+    {"id":"submit","shape":"process","label":"経費を申請","x":64,"y":64,"w":144,"h":48,"parent":"employee"},
+    {"id":"check","shape":"process","label":"明細を確認","x":64,"y":64,"w":144,"h":48,"parent":"approver"},
+    {"id":"accept","shape":"decision","label":"承認の可否","x":60,"y":152,"w":152,"h":80,"parent":"approver"},
+    {"id":"fix","shape":"process","label":"不備を修正","x":64,"y":168,"w":144,"h":48,"parent":"employee"},
+    {"id":"pay","shape":"process","label":"振込を手配","x":64,"y":168,"w":144,"h":48,"parent":"accounting"},
+    {"id":"end","shape":"terminal","label":"精算完了","x":80,"y":284,"w":112,"h":40,"parent":"accounting"}
+  ],
+  "edges": [
+    {"id":"send","source":"submit","target":"check","label":"申請書","offset":[-32,-14]},
+    {"id":"verify","source":"check","target":"accept"},
+    {"id":"approve","source":"accept","target":"pay","label":"承認","offset":[-30,-14]},
+    {"id":"reject","source":"accept","target":"fix","label":"差戻し","offset":[30,-14],"emphasis":true},
+    {"id":"retry","source":"fix","target":"submit","label":"再申請","offset":[-36,0],"emphasis":true},
+    {"id":"paid","source":"pay","target":"end"}
+  ]
+}

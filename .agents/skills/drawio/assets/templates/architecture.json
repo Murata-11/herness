@@ -1,0 +1,24 @@
+{
+  "name": "画像変換サービスの構成",
+  "purpose": "技術や製品に依存せず、利用者、受付、非同期処理と永続ストアの責務を区別する。",
+  "tags": "アーキテクチャ 構成図 システム構成 サービス 画像変換 非同期 キュー ストレージ データフロー architecture system component service storage data flow",
+  "width": 992,
+  "height": 408,
+  "background": "#FFFFFF",
+  "nodes": [
+    {"id":"title","shape":"text","label":"画像の受付と非同期変換","x":32,"y":16,"w":640,"h":40,"style":{"fontSize":20,"fontStyle":1}},
+    {"id":"actor","shape":"actor","label":"利用者","x":48,"y":128,"w":32,"h":48},
+    {"id":"service","shape":"zone","label":"画像変換サービス","x":200,"y":72,"w":760,"h":304},
+    {"id":"upload","shape":"service","label":"受付 API","x":48,"y":56,"w":136,"h":48,"parent":"service"},
+    {"id":"queue","shape":"queue","label":"変換キュー","x":312,"y":52,"w":136,"h":56,"parent":"service"},
+    {"id":"worker","shape":"service","label":"変換ワーカー","x":576,"y":56,"w":136,"h":48,"parent":"service"},
+    {"id":"storage","shape":"database","label":"画像ストア","x":48,"y":184,"w":136,"h":80,"parent":"service"}
+  ],
+  "edges": [
+    {"id":"image","source":"actor","target":"upload","label":"画像を送信","offset":[-26,-14]},
+    {"id":"reserve","source":"upload","target":"queue","label":"変換を依頼","offset":[0,-14],"kind":"async"},
+    {"id":"job","source":"queue","target":"worker","label":"変換ジョブ","offset":[0,-14],"kind":"async"},
+    {"id":"original","source":"upload","target":"storage","label":"原本を保存","offset":[46,0],"exit":[0.5,1],"entry":[0.5,0]},
+    {"id":"write","source":"worker","target":"storage","label":"原本を読み出し、変換結果を保存","offset":[-60,-14],"exit":[0.5,1],"entry":[1,0.5],"points":[[644,224]]}
+  ]
+}

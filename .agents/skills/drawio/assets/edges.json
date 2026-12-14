@@ -1,0 +1,15 @@
+{
+  "flow": ["順方向", "処理 順序 矢印 flow arrow", "処理やデータが進む向き。", "endArrow=block;endFill=1;"],
+  "line": ["関連", "関連 接続 線 association line", "向きを規定しない関係。", "endArrow=none;"],
+  "async": ["非同期", "非同期 イベント async publish event", "構成図での非同期通知の例。凡例と合わせる。", "endArrow=open;dashed=1;"],
+  "annotation": ["注釈線", "注記 注釈 note annotation", "説明と対象を結ぶ。", "endArrow=none;dashed=1;"],
+  "dependency": ["依存", "依存 dependency use", "依存する側から、利用される側へ。", "endArrow=open;endFill=0;dashed=1;"],
+  "inheritance": ["汎化", "継承 汎化 inheritance generalization", "子から親へ白抜き三角。", "endArrow=block;endFill=0;endSize=14;"],
+  "realization": ["実現", "実装 実現 realization implements", "実装側からインターフェースへ破線と白抜き三角。", "endArrow=block;endFill=0;dashed=1;endSize=14;"],
+  "composition": ["合成", "合成 所有 composition", "全体を source、部分を target とし全体側に黒ひし形。", "startArrow=diamond;startFill=1;endArrow=none;startSize=12;"],
+  "aggregation": ["集約", "集約 aggregation", "全体を source、部分を target とし全体側に白ひし形。", "startArrow=diamond;startFill=0;endArrow=none;startSize=12;"],
+  "call": ["同期呼び出し", "同期 呼出 同期メッセージ メッセージ sequence message call", "送信側から受信側へ水平線と塗りつぶした三角。", "edgeStyle=none;rounded=0;endArrow=block;endFill=1;"],
+  "message": ["非同期メッセージ", "シーケンス 非同期 async message", "シーケンス図の非同期送信。", "edgeStyle=none;rounded=0;endArrow=open;endFill=0;"],
+  "reply": ["戻り", "応答 戻り 返信 返却 response return reply", "シーケンス図の戻り値。", "edgeStyle=none;rounded=0;dashed=1;endArrow=open;endFill=0;"],
+  "er": ["ER 多重度", "ER 多重度 カーディナリティ リレーション cardinality crow foot", "source と target それぞれの多重度を cardinality で指定。", "startArrow=none;endArrow=none;startSize=14;endSize=14;rounded=0;"]
+}

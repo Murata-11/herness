@@ -1,0 +1,4 @@
+interface:
+  display_name: "draw.io 図面設計"
+  short_description: "目的に合う図形を選び、編集できる draw.io 図を作成・改善します"
+  default_prompt: "$drawio で要件に合う図形を選び、編集可能な設計図を作ってください。"

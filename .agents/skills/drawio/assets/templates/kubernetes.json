@@ -1,0 +1,31 @@
+{
+  "name": "Kubernetes でのリクエスト経路",
+  "purpose": "Ingress、Service と複数 Pod への転送候補を示す。管理関係は別のレイヤーに置く。",
+  "tags": "Kubernetes k8s コンテナ Pod Ingress Service Deployment クラスタ レイヤー 転送 request cluster namespace",
+  "width": 1032,
+  "height": 416,
+  "layers": [
+    {"id":"data","name":"転送経路"},
+    {"id":"control","name":"管理関係"}
+  ],
+  "background": "#FFFFFF",
+  "nodes": [
+    {"id":"title","shape":"text","label":"Kubernetes のリクエスト経路","x":32,"y":16,"w":544,"h":40,"style":{"fontSize":20,"fontStyle":1}},
+    {"id":"cluster","shape":"zone","label":"クラスタ","x":192,"y":72,"w":808,"h":312},
+    {"id":"client","shape":"actor","label":"クライアント","x":64,"y":192,"w":32,"h":48},
+    {"id":"ingress","shape":"k8s.ing","label":"Ingress","x":64,"y":120,"w":50,"h":48,"parent":"cluster"},
+    {"id":"service","shape":"k8s.svc","label":"Service","x":256,"y":120,"w":50,"h":48,"parent":"cluster"},
+    {"id":"pod-a","shape":"k8s.pod","label":"Pod A","x":480,"y":56,"w":50,"h":48,"parent":"cluster"},
+    {"id":"pod-b","shape":"k8s.pod","label":"Pod B","x":480,"y":184,"w":50,"h":48,"parent":"cluster"},
+    {"id":"replicas","shape":"k8s.rs","label":"ReplicaSet","x":864,"y":192,"w":50,"h":48,"parent":"control"},
+    {"id":"legend","shape":"text","label":"実線はリクエスト、破線は管理関係","x":648,"y":24,"w":352,"h":32,"parent":"control","style":{"align":"right","fontSize":13,"fontColor":"#464945"}}
+  ],
+  "edges": [
+    {"id":"call","source":"client","target":"ingress","label":"HTTPS","offset":[-34,-14]},
+    {"id":"route","source":"ingress","target":"service","label":"ルーティング","offset":[0,-14]},
+    {"id":"p1","source":"service","target":"pod-a","exit":[1,0.25],"entry":[0,0.5],"points":[[392,132],[392,80]]},
+    {"id":"p2","source":"service","target":"pod-b","exit":[1,0.75],"entry":[0,0.5],"points":[[392,156],[392,208]]},
+    {"id":"rep-a","source":"replicas","target":"pod-a","label":"管理","offset":[-32,0],"parent":"control","kind":"dependency","exit":[0,0.25],"entry":[1,0.5],"points":[[792,204],[792,152]]},
+    {"id":"rep-b","source":"replicas","target":"pod-b","label":"管理","offset":[-32,0],"parent":"control","kind":"dependency","exit":[0,0.75],"entry":[1,0.5],"points":[[792,228],[792,280]]}
+  ]
+}

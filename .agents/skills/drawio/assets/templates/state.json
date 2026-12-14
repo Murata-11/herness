@@ -1,0 +1,27 @@
+{
+  "name": "注文の状態遷移",
+  "purpose": "注文がとどまる状態と、各遷移を引き起こすイベントを示す。",
+  "tags": "状態 ステータス ライフサイクル 遷移 イベント UML state transition lifecycle",
+  "width": 944,
+  "height": 320,
+  "background": "#FFFFFF",
+  "nodes": [
+    {"id":"title","shape":"text","label":"注文の状態遷移","x":32,"y":16,"w":640,"h":40,"style":{"fontSize":20,"fontStyle":1}},
+    {"id":"start","shape":"initial","label":"","x":40,"y":112,"w":16,"h":16},
+    {"id":"pending","shape":"state","label":"入金待ち","x":152,"y":96,"w":128,"h":48},
+    {"id":"paid","shape":"state","label":"入金済み","x":400,"y":96,"w":128,"h":48},
+    {"id":"shipping","shape":"state","label":"発送済み","x":648,"y":96,"w":128,"h":48},
+    {"id":"cancelled","shape":"state","label":"キャンセル済み","x":392,"y":240,"w":144,"h":48,"emphasis":true},
+    {"id":"complete","shape":"final","label":"","x":880,"y":108,"w":24,"h":24},
+    {"id":"closed","shape":"final","label":"","x":700,"y":252,"w":24,"h":24}
+  ],
+  "edges": [
+    {"id":"place","source":"start","target":"pending","label":"注文確定","offset":[0,-14]},
+    {"id":"settle","source":"pending","target":"paid","label":"入金を確認","offset":[0,-14]},
+    {"id":"ship","source":"paid","target":"shipping","label":"発送を通知","offset":[0,-14]},
+    {"id":"arrive","source":"shipping","target":"complete","label":"受け取り","offset":[0,-14]},
+    {"id":"cancel","source":"pending","target":"cancelled","label":"支払期限切れ","offset":[60,-14],"exit":[0.5,1],"entry":[0,0.5],"points":[[216,264]]},
+    {"id":"refund","source":"paid","target":"cancelled","label":"返金完了","offset":[40,0]},
+    {"id":"close","source":"cancelled","target":"closed","label":"取消確定","offset":[0,-14]}
+  ]
+}

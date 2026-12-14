@@ -1,0 +1,21 @@
+{
+  "name": "注文データの関係",
+  "purpose": "属性、主キー・外部キーとカラスの足記法による多重度を示す。",
+  "tags": "ER ER図 ERD データベース テーブル 属性 関連 主キー 外部キー カーディナリティ 多重度 schema database table entity relationship",
+  "width": 1056,
+  "height": 304,
+  "background": "#FFFFFF",
+  "nodes": [
+    {"id":"title","shape":"text","label":"注文に関するデータの関係","x":32,"y":16,"w":640,"h":40,"style":{"fontSize":20,"fontStyle":1}},
+    {"id":"customers","shape":"entity","label":"顧客","x":32,"y":72,"w":176,"rows":[{"key":"PK","label":"customer_id"},"display_name","email","created_at"]},
+    {"id":"orders","shape":"entity","label":"注文","x":304,"y":72,"w":176,"rows":[{"key":"PK","label":"order_id"},{"key":"FK","label":"customer_id"},"status","ordered_at"]},
+    {"id":"items","shape":"entity","label":"注文明細","x":576,"y":72,"w":176,"rows":[{"key":"PK","label":"line_id"},{"key":"FK","label":"order_id"},{"key":"FK","label":"product_id"},"quantity"]},
+    {"id":"products","shape":"entity","label":"商品","x":848,"y":72,"w":176,"rows":[{"key":"PK","label":"product_id"},"sku","name","price"]},
+    {"id":"key","shape":"text","label":"PK（主キー）　FK（外部キー）","x":32,"y":238,"w":350,"h":30,"style":{"fontSize":13,"fontColor":"#464945"}}
+  ],
+  "edges": [
+    {"id":"places","source":"customers","target":"orders","label":"発注","offset":[0,-18],"kind":"er","cardinality":["1","0..*"]},
+    {"id":"er-includes","source":"orders","target":"items","label":"含む","offset":[0,-18],"kind":"er","cardinality":["1","1..*"]},
+    {"id":"appears","source":"products","target":"items","label":"対象商品","offset":[0,-18],"kind":"er","cardinality":["1","0..*"]}
+  ]
+}
