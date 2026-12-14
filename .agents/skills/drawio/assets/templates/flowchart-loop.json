@@ -1,0 +1,28 @@
+{
+  "name": "測定ログの合計",
+  "purpose": "反復処理。初期化は一度だけ行い、未処理の行がなくなるまで加算する。0 件でも合計を出力する。",
+  "tags": "フローチャート 手順 反復 反復処理 繰り返し 繰返し 繰返す 繰り返す ループ 前判定 全件 一件ずつ 一行ずつ 件ずつ 行ずつ 集計 加算 未処理 flowchart workflow loop iteration while foreach",
+  "direction": "TB",
+  "width": 784,
+  "height": 512,
+  "background": "#FFFFFF",
+  "nodes": [
+    {"id":"title","shape":"text","label":"測定ログの合計","x":32,"y":16,"w":640,"h":40,"style":{"fontSize":20,"fontStyle":1}},
+    {"id":"start","shape":"terminal","label":"集計開始","x":240,"y":80,"w":128,"h":40},
+    {"id":"init","shape":"process","label":"合計を 0 にする","x":216,"y":152,"w":176,"h":48},
+    {"id":"more","shape":"decision","label":"未処理行あり？","x":208,"y":240,"w":192,"h":96},
+    {"id":"read","shape":"process","label":"次の行を取り出す","x":216,"y":384,"w":176,"h":48},
+    {"id":"add","shape":"process","label":"値を合計に加算","x":472,"y":384,"w":160,"h":48},
+    {"id":"output","shape":"io","label":"合計を出力","x":24,"y":352,"w":160,"h":48},
+    {"id":"done","shape":"terminal","label":"集計完了","x":40,"y":440,"w":128,"h":40}
+  ],
+  "edges": [
+    {"id":"begin","source":"start","target":"init"},
+    {"id":"check","source":"init","target":"more"},
+    {"id":"next","source":"more","target":"read","label":"はい","offset":[26,0]},
+    {"id":"accumulate","source":"read","target":"add"},
+    {"id":"repeat","source":"add","target":"more","label":"再判定","exit":[1,0.5],"entry":[1,0.5],"points":[[744,408],[744,288]],"offset":[-116,-16]},
+    {"id":"exhausted","source":"more","target":"output","label":"いいえ","exit":[0,0.5],"entry":[0.5,0],"points":[[104,288]],"offset":[32,-16]},
+    {"id":"finish","source":"output","target":"done"}
+  ]
+}

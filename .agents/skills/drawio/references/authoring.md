@@ -13,10 +13,13 @@ python scripts/drawio.py export choices.drawio -o choices.png
 python scripts/drawio.py template list
 python scripts/drawio.py template init aws-api -o draft.json
 python scripts/drawio.py build draft.json -o draft.drawio
+python scripts/drawio.py template init flowchart-merge -o delivery.json
+python scripts/drawio.py build flowchart-loop -o loop.drawio
+python scripts/drawio.py build flowchart-triage -o triage.drawio
 python scripts/drawio.py build flowchart --label "start=書類を受領" -o quick.drawio
 ```
 
-`--label ID=TEXT` は単一ページの明示 ID を差し替える。例の内容を丸ごと採用する前に、不要な要素を除き、経路や条件が依頼と一致するか確かめる。例は [assets/templates](../assets/templates) にある。`flowchart`、`swimlane`、`er`、`class`、`sequence`、`state`、`architecture`、`aws-multi-az`、`aws-web`、`aws-api`、`network`、`kubernetes` を任意に混ぜてもよい。
+`--label ID=TEXT` は単一ページの明示 ID を差し替える。例の内容を丸ごと採用する前に、不要な要素を除き、経路や条件が依頼と一致するか確かめる。例は [assets/templates](../assets/templates) にある。[フローチャート 4 種類](design.md#フローチャートの選び方) や `swimlane`、`er`、`class`、`sequence`、`state`、`architecture`、`aws-multi-az`、`aws-web`、`aws-api`、`network`、`kubernetes` を任意に混ぜてもよい。
 
 `sheet` は基本図形、線、アイコン、`native:NAME`、`asset:NAME` を任意の組み合わせで並べる。`--columns 2` で 2 列にできる。サイズは比較用に調整するため、実際の既定寸法は `catalog ID` を見る。ID を省いた `sheet -o symbols.drawio` は業務フロー（`steps`）、構成（`systems`）、データと UML（`models`）、線と ER の多重度（`links`）、アイコンの例（`icons`）、AWS の境界（`aws-groups`）とリソース（`aws-resources`）の 7 ページ。例えば `export symbols.drawio --page links -o arrows.png` で線だけを描画できる。
 

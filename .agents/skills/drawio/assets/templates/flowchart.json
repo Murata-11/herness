@@ -1,7 +1,7 @@
 {
   "name": "申請の一次確認",
-  "purpose": "判断の結果、差し戻し、再提出の経路を明確にする。",
-  "tags": "フロー フローチャート 分岐 承認 判断 条件 処理 手順 業務 申請 flowchart process decision workflow",
+  "purpose": "差し戻し型。申請に不備があれば、修正・再提出後に同じ申請の確認へ戻る。",
+  "tags": "フローチャート 手順 承認 申請 不備 修正 差し戻し 差戻し 差し戻す 差し戻る 再提出 再確認 手直し flowchart workflow approval rework resubmit",
   "width": 1000,
   "height": 336,
   "background": "#FFFFFF",
@@ -9,17 +9,17 @@
     {"id":"title","shape":"text","label":"申請書の一次確認","x":32,"y":16,"w":640,"h":40,"style":{"fontSize":20,"fontStyle":1}},
     {"id":"start","shape":"terminal","label":"申請を受領","x":32,"y":108,"w":112,"h":40},
     {"id":"review","shape":"process","label":"申請内容を確認","x":200,"y":104,"w":144,"h":48},
-    {"id":"valid","shape":"decision","label":"不備の有無","x":400,"y":88,"w":152,"h":80},
+    {"id":"valid","shape":"decision","label":"不備あり？","x":400,"y":88,"w":152,"h":80},
     {"id":"route","shape":"process","label":"承認者へ転送","x":656,"y":104,"w":144,"h":48},
     {"id":"done","shape":"terminal","label":"確認完了","x":856,"y":108,"w":112,"h":40},
-    {"id":"correct","shape":"manual","label":"申請者が修正","x":400,"y":240,"w":152,"h":64}
+    {"id":"correct","shape":"process","label":"申請者が修正","x":400,"y":240,"w":152,"h":48}
   ],
   "edges": [
     {"id":"receive","source":"start","target":"review"},
     {"id":"check","source":"review","target":"valid"},
-    {"id":"ok","source":"valid","target":"route","label":"なし","offset":[0,-14]},
+    {"id":"ok","source":"valid","target":"route","label":"いいえ","offset":[0,-14]},
     {"id":"finish","source":"route","target":"done"},
-    {"id":"return","source":"valid","target":"correct","label":"あり","offset":[26,0],"entry":[0.5,0.125],"emphasis":true},
-    {"id":"resubmit","source":"correct","target":"review","label":"再提出","offset":[48,-14],"exit":[0,0.5],"entry":[0.5,1],"points":[[272,272]],"emphasis":true}
+    {"id":"return","source":"valid","target":"correct","label":"はい","offset":[26,0],"emphasis":true},
+    {"id":"resubmit","source":"correct","target":"review","label":"再提出","offset":[56,-14],"exit":[0,0.5],"entry":[0.5,1],"points":[[272,264]],"emphasis":true}
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "name": "報告書の送付",
+  "purpose": "分岐と合流の基本形。二つの送付方法から一方を選び、共通の記録処理に進む。",
+  "tags": "フローチャート 手順 基本 汎用 分岐 判断 条件分岐 合流 選択 二択 送付方法 メール 郵送 flowchart workflow branch merge decision if else",
+  "direction": "TB",
+  "width": 720,
+  "height": 512,
+  "background": "#FFFFFF",
+  "nodes": [
+    {"id":"title","shape":"text","label":"報告書の送付","x":32,"y":16,"w":640,"h":40,"style":{"fontSize":20,"fontStyle":1}},
+    {"id":"start","shape":"terminal","label":"送付開始","x":296,"y":80,"w":128,"h":40},
+    {"id":"method","shape":"decision","label":"送付方法は？","x":264,"y":160,"w":192,"h":88},
+    {"id":"email","shape":"process","label":"メールを送る","x":48,"y":280,"w":176,"h":48},
+    {"id":"post","shape":"process","label":"郵便で発送する","x":496,"y":280,"w":176,"h":48},
+    {"id":"record","shape":"process","label":"送付日を記録","x":272,"y":376,"w":176,"h":48},
+    {"id":"done","shape":"terminal","label":"記録完了","x":296,"y":456,"w":128,"h":40}
+  ],
+  "edges": [
+    {"id":"choose","source":"start","target":"method"},
+    {"id":"by-email","source":"method","target":"email","label":"メール","exit":[0,0.5],"entry":[0.5,0],"points":[[136,204]],"offset":[38,-16]},
+    {"id":"by-post","source":"method","target":"post","label":"郵送","exit":[1,0.5],"entry":[0.5,0],"points":[[584,204]],"offset":[-38,-16]},
+    {"id":"after-email","source":"email","target":"record","exit":[0.5,1],"entry":[0,0.5],"points":[[136,400]]},
+    {"id":"after-post","source":"post","target":"record","exit":[0.5,1],"entry":[1,0.5],"points":[[584,400]]},
+    {"id":"finish","source":"record","target":"done"}
+  ]
+}

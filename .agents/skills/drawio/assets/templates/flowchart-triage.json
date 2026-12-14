@@ -1,0 +1,25 @@
+{
+  "name": "測定ログが表示されない",
+  "purpose": "切り分け型。順に質問し、回答に応じて別々の対処を案内して終える。",
+  "tags": "フローチャート 手順 切り分け 切分け 障害 不具合 診断 トラブルシューティング 問い合わせ 問合せ 一次対応 問診 判断ツリー 決定木 複数終点 flowchart workflow triage troubleshoot troubleshooting diagnosis decision tree",
+  "direction": "TB",
+  "width": 752,
+  "height": 512,
+  "background": "#FFFFFF",
+  "nodes": [
+    {"id":"title","shape":"text","label":"測定ログが表示されない","x":32,"y":16,"w":640,"h":40,"style":{"fontSize":20,"fontStyle":1}},
+    {"id":"start","shape":"terminal","label":"ログが表示されない","x":112,"y":80,"w":208,"h":40},
+    {"id":"exists","shape":"decision","label":"ログはある？","x":120,"y":152,"w":192,"h":96},
+    {"id":"filtered","shape":"decision","label":"絞り込み中？","x":120,"y":296,"w":192,"h":96},
+    {"id":"collect","shape":"terminal","label":"ログを取得する","x":496,"y":176,"w":208,"h":48},
+    {"id":"clear","shape":"terminal","label":"絞り込みを解除する","x":496,"y":320,"w":208,"h":48},
+    {"id":"consult","shape":"terminal","label":"担当者へ相談する","x":112,"y":440,"w":208,"h":48}
+  ],
+  "edges": [
+    {"id":"check","source":"start","target":"exists"},
+    {"id":"missing","source":"exists","target":"collect","label":"いいえ","offset":[0,-16]},
+    {"id":"present","source":"exists","target":"filtered","label":"はい","offset":[26,0]},
+    {"id":"active","source":"filtered","target":"clear","label":"はい","offset":[0,-16]},
+    {"id":"inactive","source":"filtered","target":"consult","label":"いいえ","offset":[32,0]}
+  ]
+}

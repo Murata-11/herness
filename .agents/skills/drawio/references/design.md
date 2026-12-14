@@ -31,6 +31,19 @@
 |[状態](https://www.drawio.com/docs/diagram-types/uml/) は何をきっかけに変わるか|`initial`、`state`、`final`|状態はとどまる条件、遷移線は出来事とガード。|
 |[利用者の目的](https://www.drawio.com/docs/diagram-types/uml/use-case-diagrams/) は何か|`actor`、`usecase`、`zone`、`line`|システムの境界を枠で示し、外部の役割と、実現したい目的を記した楕円を結ぶ。|
 
+## フローチャートの選び方
+
+分岐の先で何が起きるかを確かめる。判断には短い問いを置き、すべての出口に「はい／いいえ」や「メール／郵送」のような答えを付ける。
+
+|用途とテンプレート|配置と読み方|確認する経路|
+|---|---|---|
+|分岐と合流 [`flowchart-merge`](../assets/templates/flowchart-merge.json)|左右のどちらかを実行し、中央の共通処理に合流する。|どちらを選んでも送付日の記録は 1 回。両方の完了を待つ並列処理とは区別する。|
+|差し戻し [`flowchart`](../assets/templates/flowchart.json)|正常経路を左から右に通し、下側に修正と再提出の経路を置く。|再提出先は確認工程。修正全般は長方形、手入力を明示する場合は `manual` を使う。|
+|反復 [`flowchart-loop`](../assets/templates/flowchart-loop.json)|初期化をループの外に置き、1 行ずつ取り出して加算し、外周から判断へ戻る。|空なら 0 を出力し、複数行なら各行を 1 回ずつ加算する。通常の反復は強調しない。|
+|切り分け [`flowchart-triage`](../assets/templates/flowchart-triage.json)|質問を縦に並べ、案内する対処ごとに終点を分ける。|ログなし、絞り込み中、それ以外の 3 通りで、次の行動を読み取れるか確かめる。|
+
+`suggest "フローチャート"` の基本候補は `flowchart-merge`。既存の `build flowchart` と `template init flowchart` は引き続き申請の差し戻しを扱う。担当別の受け渡しが主題なら `swimlane` を選ぶ。
+
 ## 配色と配置を決める順序
 
 1. **何を追うかを決める。** 業務なら主経路と差し戻し、構成なら所属と通信、ER なら関連端とキーを先に置く。隣接の理由が説明できない箱の等間隔な整列は避ける。[IBM の技術図の設計](https://www.ibm.com/design/language/infographics/technical-diagrams/design/) を参考に、位置合わせの目安を 8 単位とした。分岐や繰り返しがある場所は揃え、見出しや曲がり角には余白を取る。

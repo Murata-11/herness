@@ -132,7 +132,7 @@ VIEWS = {
         "システムの外の役割と、その人が達成したい目的を線で結びます。",
     ),
     "swimlane": (
-        "swimlane スイムレーン 担当別 担当ごと 部門ごと 担当部門 部署別 レーン 受け渡し 引き継ぎ",
+        "swimlane スイムレーン 担当別 担当ごと 部門別 部門ごと 担当部門 部署別 レーン 受け渡し 引き継ぎ",
         ["lane", "process", "decision"],
         ["flow"],
         "工程を担当の中に置き、境界を越える受け渡しを示します。",
@@ -144,7 +144,8 @@ VIEWS = {
         "外部実体、変換、ストアを区別し、線にデータ名を書きます。正式な DFD なら記法に合わせて図形を選び直します。",
     ),
     "flowchart": (
-        "flowchart workflow flow フロー フロー図 フローチャート 業務フロー 手順図",
+        "flowchart workflow flow フロー フロー図 フローチャート 業務フロー 手順図 "
+        "条件分岐 合流 差し戻し 差戻し 再提出 反復 繰り返し ループ 切り分け 切分け トラブルシューティング",
         ["process", "decision", "terminal"],
         ["flow"],
         "処理と判断を分け、判断の出口に条件を添えます。",
@@ -204,6 +205,8 @@ def _hit(term, tokens, full):
     # Avoid treating a cluster as a UML class, or async as synchronous.
     if term == "クラス":
         return "クラス" in full.replace("クラスタ", "")
+    if term == "ループ":
+        return "ループ" in full.replace("グループ", "")
     if term == "同期":
         return "同期" in full.replace("非同期", "")
     if term == "公開":
@@ -391,14 +394,20 @@ def suggest(query, profile, *, context="", role="", limit=5, provider=None):
             key = entry["id"]
             if key.startswith(("aws-", "aws.")) and provider in ("azure", "gcp", "k8s"):
                 continue
-            fields = key, entry["label"], entry["terms"]
+            # "flowchart" names both the family and the original rework example.
+            # Match the shared word through tags and rank variants by the task.
+            family, _, variant = key.partition("-")
+            is_flowchart = category == "template" and family == "flowchart"
+            fields = (variant if is_flowchart else key, entry["label"], entry["terms"])
             value = score(query, *fields) if query else 0
             scope = context if category == "template" else role
             if scope:
                 value += score(scope, *fields) * 0.65
             if category == "template":
-                if view and key == view["id"]:
+                if view and (key == view["id"] or (is_flowchart and view["id"] == "flowchart")):
                     value += 18
+                if key == "flowchart-merge" and value:
+                    value += 2  # Default on a tie, below a single specific keyword.
                 if view and view["id"] in ("architecture", "network"):
                     if key == layout:
                         value += 36
