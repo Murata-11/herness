@@ -1,0 +1,46 @@
+{
+  "id": "dfd-trust",
+  "title": "信頼境界を含むデータフロー図",
+  "name": "受信データの検査と保存先",
+  "purpose": "境界を越える入力、処理で変わるデータと正常・不正時の保存先を追う。",
+  "tags": "DFD 信頼境界 データフロー 処理 データストア trust boundary データフロー図 入力検査 外部実体 dataflow",
+  "width": 960,
+  "height": 560,
+  "background": "#FFFFFF",
+  "layers": [
+    {"id":"grid-base","name":"信頼境界・区切り線"},
+    {"id":"body","name":"本体"},
+    {"id":"notes","name":"見出し・注記"}
+  ],
+  "shapes": {
+    "zone": {"base":"text","h":36,"style":{"fontSize":17,"fontStyle":1,"fontColor":"#445D6E","whiteSpace":"nowrap"}},
+    "activity": {"base":"usecase","w":128,"h":128,"style":{"fontSize":18,"fontStyle":1,"fillColor":"#E5F5F1","strokeColor":"#046460","strokeWidth":1.6,"fontColor":"#046460","spacing":2}},
+    "store": {"base":"service","style":{"fontSize":18,"fontStyle":1,"fillColor":"none","strokeColor":"none","strokeWidth":1.6,"fontColor":"#192F42","spacing":2,"container":1}}
+  },
+  "nodes": [
+    {"id":"title","shape":"text","label":"受信データの検査と保存先","x":32,"y":16,"w":696,"h":44,"parent":"notes","style":{"fontSize":27,"fontStyle":1,"fontColor":"#192F42","whiteSpace":"nowrap"}},
+    {"id":"type","shape":"text","label":"データフロー図","x":732,"y":20,"w":196,"h":36,"parent":"notes","style":{"fontSize":17,"fontStyle":1,"fontColor":"#046460","align":"right","whiteSpace":"nowrap"}},
+    {"id":"caption","shape":"text","label":"外部から受け取った計測値を検査し、正常値は履歴に、不正な行は理由とともに隔離ログに残す。","x":32,"y":504,"w":896,"h":36,"parent":"notes","style":{"fontSize":18,"fontStyle":0,"fontColor":"#354D5F","whiteSpace":"nowrap"}},
+    {"id":"outside","shape":"zone","label":"外部","x":32,"y":104,"w":100,"parent":"body"},
+    {"id":"trust-title","shape":"text","label":"信頼境界","x":152,"y":104,"w":136,"h":36,"parent":"body","style":{"fontSize":17,"fontStyle":1,"fontColor":"#94401E","align":"center","whiteSpace":"nowrap"}},
+    {"id":"inside","shape":"zone","label":"データ収集システム","x":328,"y":104,"w":488,"parent":"body"},
+    {"id":"gateway","shape":"service","label":"計測\nゲートウェイ","x":32,"y":208,"w":148,"h":96,"parent":"body","style":{"fontSize":18,"fontStyle":1,"fillColor":"#F2F6F8","strokeColor":"#354D5F","strokeWidth":1.6,"fontColor":"#192F42","spacing":2}},
+    {"id":"inspect","shape":"activity","label":"P1\n形式検査","x":332,"y":192,"parent":"body"},
+    {"id":"convert","shape":"activity","label":"P2\n単位換算","x":576,"y":192,"parent":"body","style":{"fillColor":"#FFFFFF","strokeColor":"#354D5F","fontColor":"#192F42"}},
+    {"id":"history","shape":"store","label":"D1　測定履歴","x":784,"y":220,"w":144,"h":72,"parent":"body"},
+    {"id":"rejected","shape":"store","label":"D2　隔離ログ","x":296,"y":392,"w":200,"h":72,"parent":"body"}
+  ],
+  "edges": [
+    {"id":"incoming","source":"gateway","target":"inspect","kind":"flow","exit":[1,0.5],"entry":[0,0.5],"label":"受信行","offset":[20,-20],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F","fontSize":17,"fontColor":"#354D5F","labelBackgroundColor":"none","endSize":9}},
+    {"id":"accepted","source":"inspect","target":"convert","kind":"flow","exit":[1,0.5],"entry":[0,0.5],"label":"検査済み値","offset":[0,-20],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#046460","fontSize":17,"fontColor":"#046460","labelBackgroundColor":"none","endSize":9}},
+    {"id":"normalized","source":"convert","target":"history","kind":"flow","exit":[1,0.5],"entry":[0,0.5],"label":"温度","offset":[0,-20],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F","fontSize":17,"fontColor":"#354D5F","labelBackgroundColor":"none","endSize":9}},
+    {"id":"bad","source":"inspect","target":"rejected","kind":"flow","exit":[0.5,1],"entry":[0.5,0],"label":"不正行と理由","offset":[76,0],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#94401E","fontSize":17,"fontColor":"#94401E","labelBackgroundColor":"none","endSize":9}},
+    {"id":"rule-top","kind":"line","sourcePoint":[32,76],"targetPoint":[928,76],"style":{"strokeWidth":1.4,"strokeColor":"#C6D2D9"}},
+    {"id":"rule-end","kind":"line","sourcePoint":[32,492],"targetPoint":[928,492],"style":{"strokeWidth":1.4,"strokeColor":"#C6D2D9"}},
+    {"id":"trust-line","kind":"line","sourcePoint":[220,148],"targetPoint":[220,464],"style":{"strokeWidth":2,"strokeColor":"#94401E","dashed":1,"dashPattern":"6 5"}},
+    {"id":"history-border-0","parent":"history","kind":"line","sourcePoint":[0,0],"targetPoint":[144,0],"style":{"strokeWidth":2,"strokeColor":"#354D5F"}},
+    {"id":"history-border-1","parent":"history","kind":"line","sourcePoint":[0,72],"targetPoint":[144,72],"style":{"strokeWidth":2,"strokeColor":"#354D5F"}},
+    {"id":"rejected-border-0","parent":"rejected","kind":"line","sourcePoint":[0,0],"targetPoint":[200,0],"style":{"strokeWidth":2,"strokeColor":"#354D5F"}},
+    {"id":"rejected-border-1","parent":"rejected","kind":"line","sourcePoint":[0,72],"targetPoint":[200,72],"style":{"strokeWidth":2,"strokeColor":"#354D5F"}}
+  ]
+}

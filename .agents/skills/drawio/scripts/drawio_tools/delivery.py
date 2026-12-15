@@ -109,6 +109,15 @@ def library(drawing):
         index = list(cells(root))
         layers = {c.id: c for c in index if c.kind == "layer"}
         primary = next(iter(layers))
+        # XML may list every edge after the vertices, including background
+        # guides. Preserve layer order and each parent's drawing order.
+        if len(layers) > 1:
+            order = {key: i for i, key in enumerate(layers, 1)}
+            ranks = {
+                c.outer: 0 if c.kind in ("root", "layer") else order.get(c.parent, len(layers) + 1)
+                for c in index
+            }
+            root[:] = sorted(root, key=lambda elem: ranks.get(elem, 0))
         for cell in index:
             if cell.kind == "layer":
                 if cell.id != primary:

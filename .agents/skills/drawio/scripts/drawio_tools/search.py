@@ -113,6 +113,12 @@ VIEWS = {
         ["call", "message", "reply"],
         "処理に参加する相手ごとにライフラインを置きます。",
     ),
+    "timeline-rtos": (
+        "実行時間図 実行タイムライン タスク実行時間 タスクスケジュール スケジューリング図",
+        ["service", "text"],
+        ["line"],
+        "時間軸をそろえ、タスクごとに実行区間と実行待ちを分けます。",
+    ),
     "state": (
         "state 状態図 状態遷移 状態遷移図 状態遷移表 ライフサイクル 状態機械 イベント駆動 ステートマシン fsm hsm rtos",
         ["state", "initial", "final"],
@@ -179,6 +185,8 @@ def _view(context, query):
             words.add("usecase")
         if "data flow" in norm:
             words.add("dfd")
+        if "rtos" in words and ("timeline" in words or "タイムライン" in norm):
+            words.add("実行時間図")
         if "テーブル" in norm and any(term in norm for term in ("関係", "関連", "リレーション")):
             words.add("er")
         if "google cloud" in norm or "amazon" in words:
@@ -397,7 +405,7 @@ def suggest(query, profile, *, context="", role="", limit=5, provider=None):
             # Match a shared family name through tags. A more specific term
             # should outrank the original template even with --context state.
             family, _, variant = key.partition("-")
-            family_match = category == "template" and family in ("flowchart", "state")
+            family_match = category == "template" and family in ("flowchart", "state", "sequence")
             fields = (variant if family_match else key, entry["label"], entry["terms"])
             value = score(query, *fields) if query else 0
             scope = context if category == "template" else role
@@ -406,8 +414,8 @@ def suggest(query, profile, *, context="", role="", limit=5, provider=None):
             if category == "template":
                 if view and (key == view["id"] or (family_match and view["id"] == family)):
                     value += 18
-                if key == "state" and value:
-                    value += 2  # Preserve the generic lifecycle view.
+                if key in ("state", "sequence") and value:
+                    value += 2  # Prefer the generic example when no variant is specified.
                 if key == "state-event" and value:
                     value += 1  # Break ties for embedded event models.
                 if key == "flowchart-merge" and value:

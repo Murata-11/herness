@@ -137,6 +137,19 @@ def emit_node(root, node):
     return elem
 
 
+def edge_terminals(edge, *, partial=False):
+    """Only attached endpoints participate in the graph. Other ends use parent coordinates."""
+    attached = {}
+    for end, port in (("source", "exit"), ("target", "entry")):
+        point = end + "Point"
+        if point in edge:
+            if end in edge or port in edge:
+                raise Problem(f"{edge['id']}: {point} cannot be combined with {end} or {port}")
+        elif end in edge or not partial:
+            attached[end] = clean_text(edge.get(end), f"{edge['id']}.{end}", required=True)
+    return attached
+
+
 def edge_geometry(geom, edge):
     if "points" in edge:
         old = geom.find("./Array[@as='points']")
@@ -150,12 +163,14 @@ def edge_geometry(geom, edge):
             for point in points:
                 x, y = pair(point, "waypoint")
                 ET.SubElement(waypoints, "mxPoint", x=str(x), y=str(y))
-    if "offset" in edge:
-        old = geom.find("./mxPoint[@as='offset']")
+    for field in ("sourcePoint", "targetPoint", "offset"):
+        if field not in edge:
+            continue
+        old = geom.find(f"./mxPoint[@as='{field}']")
         if old is not None:
             geom.remove(old)
-        x, y = pair(edge["offset"], "offset")
-        ET.SubElement(geom, "mxPoint", {"x": str(x), "y": str(y), "as": "offset"})
+        x, y = pair(edge[field], field)
+        ET.SubElement(geom, "mxPoint", {"x": str(x), "y": str(y), "as": field})
 
 
 def emit_edge(root, edge, *, accent=ACCENT):
@@ -166,8 +181,7 @@ def emit_edge(root, edge, *, accent=ACCENT):
         id=identifier(edge),
         edge="1",
         parent=edge["parent"],
-        source=edge["source"],
-        target=edge["target"],
+        **{end: edge[end] for end in ("source", "target") if end in edge},
         value=label_value(edge.get("label", ""), style),
         style=encoded(style),
     )
@@ -207,16 +221,22 @@ def _build_page(page, defaults, assets, wrapper, accent):
         for n in [node, *rows]:
             nodes[reserve(n, used)] = n
     edges = []
+    links = []
     for i, item in enumerate(records(page.get("edges", []), "edges")):
         edge = {"id": f"edge-{i + 1}", **item}
         reserve(edge, used)
-        for terminal in ("source", "target"):
-            if edge.get(terminal) not in nodes:
-                raise Problem(f"{edge['id']}: missing {terminal} node {edge.get(terminal)!r}")
+        attached = edge_terminals(edge)
+        for terminal, key in attached.items():
+            if key not in nodes:
+                raise Problem(f"{edge['id']}: missing {terminal} node {key!r}")
+        if len(attached) == 2:
+            links.append(edge)
+        else:
+            clean_text(edge.setdefault("parent", layers[0]), f"{edge['id']}.parent", required=True)
         edges.append(edge)
     layout(
         nodes,
-        edges,
+        links,
         layers,
         page.get("direction", defaults.get("direction", "LR")),
         page.get("gap", defaults.get("gap")),
@@ -224,11 +244,15 @@ def _build_page(page, defaults, assets, wrapper, accent):
     )
     for n in nodes.values():
         emit_node(root, n)
+    right, bottom = extent(n for n in nodes.values() if n["parent"] in layers)
     for edge in edges:
         if edge["parent"] not in nodes and edge["parent"] not in layers:
             raise Problem(f"{edge['id']}: unknown edge parent {edge['parent']!r}")
         emit_edge(root, edge, accent=accent)
-    right, bottom = extent(n for n in nodes.values() if n["parent"] in layers)
+        if edge["parent"] in layers and ("sourcePoint" in edge or "targetPoint" in edge):
+            ends = (edge.get("sourcePoint", (0, 0)), edge.get("targetPoint", (0, 0)))
+            for x, y in (*ends, *edge.get("points", [])):
+                right, bottom = max(right, x), max(bottom, y)
     for key, end, minimum in (("width", right, 800), ("height", bottom, 480)):
         size = max(minimum, math.ceil((end + 48) / 40) * 40)
         model.set("page" + key.title(), str(number(page.get(key, size), key, positive=True)))

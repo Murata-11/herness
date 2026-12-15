@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from .build import edge_geometry, emit_edge, emit_layer, emit_node, layer_flags, prepare_node, reserve
+from .build import (
+    edge_geometry, edge_terminals, emit_edge, emit_layer, emit_node, layer_flags, prepare_node, reserve,
+)
 from .common import Problem, clean_text, number, pair, records
 from .document import cell_index
 from .styles import combine, edge_style, encoded, label_value, node_style
@@ -79,10 +81,35 @@ def _remove(root, index, cell, cascade):
         root.remove(index[key].outer)
 
 
+def _set_terminals(cell, op, style):
+    """Remove the old endpoint representation when attaching or detaching a line."""
+    attached = edge_terminals(op, partial=True)
+    for end, port in (("source", "exit"), ("target", "entry")):
+        field = end + "Point"
+        if end in attached:
+            cell.xml.set(end, attached[end])
+            old = cell.geom.find(f"./mxPoint[@as='{field}']") if cell.geom is not None else None
+            if old is not None:
+                cell.geom.remove(old)
+        elif field in op:
+            cell.xml.attrib.pop(end, None)
+            for suffix in ("X", "Y", "Dx", "Dy", "Perimeter"):
+                style.pop(port + suffix, None)
+            style["edgeStyle"] = "none"
+        elif cell.xml.get(end) is None:
+            if port in op:
+                raise Problem(f"{cell.id}: {port} requires an attached {end}")
+            if "kind" in op:
+                style["edgeStyle"] = "none"
+
+
 def _set(cell, op, assets, custom):
     allowed = {"op", "id", "label", "style", "parent"}
     vertex_fields = {"shape", "w", "h", "x", "y", "move"}
-    edge_fields = {"source", "target", "points", "offset", "kind", "cardinality", "entry", "exit"}
+    edge_fields = {
+        "source", "target", "sourcePoint", "targetPoint", "points", "offset",
+        "kind", "cardinality", "entry", "exit",
+    }
     if cell.kind == "node":
         allowed |= vertex_fields
     elif cell.kind == "edge":
@@ -112,6 +139,10 @@ def _set(cell, op, assets, custom):
             if k.startswith(("entry", "exit")) or "cardinality" in op and k in ("startArrow", "endArrow"):
                 style[k] = v
         rewrite = True
+    if cell.kind == "edge" and op.keys() & edge_fields:
+        _set_terminals(cell, op, style)
+        if "sourcePoint" in op or "targetPoint" in op:
+            rewrite = True
     if "style" in op:
         style = combine(style, op["style"])
         rewrite = True
@@ -135,10 +166,7 @@ def _set(cell, op, assets, custom):
         for field, attr in (("x", "x"), ("y", "y"), ("w", "width"), ("h", "height")):
             if field in op:
                 cell.geom.set(attr, str(number(op[field], field, positive=field in ("w", "h"))))
-    for end in ("source", "target"):
-        if end in op:
-            cell.xml.set(end, clean_text(op[end], end, required=True))
-    if "points" in op or "offset" in op:
+    if op.keys() & {"points", "offset", "sourcePoint", "targetPoint"}:
         if cell.geom is None:
             raise Problem("No edge geometry")
         edge_geometry(cell.geom, op)
@@ -178,8 +206,8 @@ def edit(drawing, patch, selector=None, assets=None):
             elif "edge" in op:
                 edge = {"parent": default, **op["edge"]}
                 reserve(edge, used)
-                for end in ("source", "target"):
-                    _lookup(index, edge.get(end))
+                for key in edge_terminals(edge).values():
+                    _lookup(index, key)
                 emit_edge(root, edge)
             else:
                 layer = op["layer"]

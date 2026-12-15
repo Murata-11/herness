@@ -1,0 +1,46 @@
+{
+  "id": "c4-context",
+  "title": "C4 システムコンテキスト図",
+  "name": "設備モニターの利用者と外部連携",
+  "purpose": "システムの利用者と外部連携だけを示し、内部構成を開く前に責任範囲を合わせる。",
+  "tags": "C4 コンテキスト システムコンテキスト図 関係者 外部システム context 利用者 責任範囲 システム境界 system",
+  "width": 960,
+  "height": 524,
+  "background": "#FFFFFF",
+  "layers": [
+    {"id":"grid-base","name":"区切り線"},
+    {"id":"body","name":"本体"},
+    {"id":"notes","name":"見出し・注記"}
+  ],
+  "shapes": {
+    "person": {"base":"actor","w":48,"h":72,"style":{"fontSize":18,"fontStyle":1,"fillColor":"#F2F6F8","strokeColor":"#354D5F","strokeWidth":1.6,"fontColor":"#192F42","spacing":2,"spacingTop":7}},
+    "external": {"base":"service","style":{"fontSize":19,"fontStyle":1,"fillColor":"#F2F6F8","strokeColor":"#354D5F","strokeWidth":1.6,"fontColor":"#192F42","spacing":2,"container":1}},
+    "category": {"base":"text","w":168,"h":32,"style":{"fontStyle":0,"fontColor":"#445D6E","align":"center","whiteSpace":"nowrap"}},
+    "external-name": {"base":"text","w":176,"h":36,"style":{"fontSize":19,"fontStyle":1,"fontColor":"#192F42","align":"center","whiteSpace":"nowrap"}}
+  },
+  "nodes": [
+    {"id":"title","shape":"text","label":"設備モニターの利用者と外部連携","x":32,"y":16,"w":696,"h":44,"parent":"notes","style":{"fontSize":27,"fontStyle":1,"fontColor":"#192F42","whiteSpace":"nowrap"}},
+    {"id":"type","shape":"text","label":"C4 コンテキスト図","x":732,"y":20,"w":196,"h":36,"parent":"notes","style":{"fontSize":17,"fontStyle":1,"fontColor":"#046460","align":"right","whiteSpace":"nowrap"}},
+    {"id":"caption","shape":"text","label":"中央が今回の設計対象。計測値の収集と通知の配信は、別のシステムが担当する。","x":32,"y":468,"w":896,"h":36,"parent":"notes","style":{"fontSize":18,"fontStyle":0,"fontColor":"#354D5F","whiteSpace":"nowrap"}},
+    {"id":"operator","shape":"person","label":"設備担当者","x":80,"y":128,"parent":"body"},
+    {"id":"admin","shape":"person","label":"管理者","x":80,"y":304,"parent":"body"},
+    {"id":"monitor","shape":"service","x":324,"y":132,"w":272,"h":240,"parent":"body","style":{"fontSize":19,"fontStyle":1,"fillColor":"#E5F5F1","strokeColor":"#046460","strokeWidth":2,"fontColor":"#192F42","spacing":2,"container":1}},
+    {"id":"scope","shape":"text","label":"対象システム","x":16,"y":20,"w":240,"h":32,"parent":"monitor","style":{"fontSize":16,"fontStyle":1,"fontColor":"#046460","align":"center","whiteSpace":"nowrap"}},
+    {"id":"product","shape":"text","label":"設備モニター","x":16,"y":68,"w":240,"h":44,"parent":"monitor","style":{"fontSize":26,"fontStyle":1,"fontColor":"#046460","align":"center","whiteSpace":"nowrap"}},
+    {"id":"mission","shape":"text","label":"計測値を記録し、\nしきい値超過を知らせる","x":8,"y":132,"w":256,"h":72,"parent":"monitor","style":{"fontSize":18,"fontStyle":0,"fontColor":"#192F42","align":"center","whiteSpace":"nowrap"}},
+    {"id":"telemetry","shape":"external","x":744,"y":112,"w":184,"h":104,"parent":"body"},
+    {"id":"telemetry-type","shape":"category","label":"外部システム","x":8,"y":12,"parent":"telemetry"},
+    {"id":"telemetry-name","shape":"external-name","label":"計測データ収集","x":4,"y":48,"parent":"telemetry"},
+    {"id":"notify","shape":"external","x":744,"y":288,"w":184,"h":104,"parent":"body"},
+    {"id":"notify-type","shape":"category","label":"外部システム","x":8,"y":12,"parent":"notify"},
+    {"id":"notify-name","shape":"external-name","label":"通知サービス","x":4,"y":48,"parent":"notify"}
+  ],
+  "edges": [
+    {"id":"read-history","source":"operator","target":"monitor","kind":"flow","exit":[1,0.5],"entry":[0,0.133333333],"label":"履歴を確認","offset":[0,-20],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F","fontSize":17,"fontColor":"#354D5F","labelBackgroundColor":"none","endSize":9}},
+    {"id":"config","source":"admin","target":"monitor","kind":"flow","exit":[1,0.5],"entry":[0,0.866666667],"label":"しきい値を設定","offset":[0,-20],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F","fontSize":17,"fontColor":"#354D5F","labelBackgroundColor":"none","endSize":9}},
+    {"id":"readings","source":"telemetry","target":"monitor","kind":"flow","exit":[0,0.5],"entry":[1,0.133333333],"label":"計測値を送信","offset":[0,-20],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F","fontSize":17,"fontColor":"#354D5F","labelBackgroundColor":"none","endSize":9}},
+    {"id":"request","source":"monitor","target":"notify","kind":"flow","exit":[1,0.866666667],"entry":[0,0.5],"label":"通知を依頼","offset":[0,-20],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F","fontSize":17,"fontColor":"#354D5F","labelBackgroundColor":"none","endSize":9}},
+    {"id":"rule-top","kind":"line","sourcePoint":[32,76],"targetPoint":[928,76],"style":{"strokeWidth":1.4,"strokeColor":"#C6D2D9"}},
+    {"id":"rule-end","kind":"line","sourcePoint":[32,456],"targetPoint":[928,456],"style":{"strokeWidth":1.4,"strokeColor":"#C6D2D9"}}
+  ]
+}

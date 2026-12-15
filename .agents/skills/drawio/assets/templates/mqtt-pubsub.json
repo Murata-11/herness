@@ -1,0 +1,49 @@
+{
+  "id": "mqtt-pubsub",
+  "title": "MQTT の送信と購読",
+  "name": "購読条件で変わる温度データの配信先",
+  "purpose": "配信元、トピック、購読フィルターから、どの購読者がどのデータを受けるか示す。",
+  "tags": "MQTT 購読 配信 トピック ブローカー publish subscribe pubsub 購読条件 ワイルドカード フィルター Pub/Sub topic filter",
+  "width": 960,
+  "height": 564,
+  "background": "#FFFFFF",
+  "layers": [
+    {"id":"grid-base","name":"区切り線"},
+    {"id":"body","name":"本体"},
+    {"id":"notes","name":"見出し・注記"}
+  ],
+  "shapes": {
+    "heading": {"base":"text","h":32,"style":{"fontSize":17,"fontStyle":1,"fontColor":"#445D6E","align":"center","whiteSpace":"nowrap"}},
+    "publisher": {"base":"service","w":144,"h":88,"style":{"fontSize":19,"fontStyle":1,"fillColor":"#F2F6F8","strokeColor":"#354D5F","strokeWidth":1.6,"fontColor":"#192F42","spacing":2}},
+    "subscriber": {"base":"service","w":176,"h":112,"style":{"fontSize":19,"fontStyle":1,"strokeColor":"#354D5F","strokeWidth":1.6,"fontColor":"#192F42","spacing":2}},
+    "action": {"base":"text","w":148,"h":32,"style":{"fontStyle":0,"fontColor":"#445D6E","align":"center","whiteSpace":"nowrap","fontFamily":"Consolas, Courier New, Yu Gothic UI, Meiryo, monospace"}}
+  },
+  "nodes": [
+    {"id":"title","shape":"text","label":"購読条件で変わる温度データの配信先","x":32,"y":16,"w":696,"h":44,"parent":"notes","style":{"fontSize":27,"fontStyle":1,"fontColor":"#192F42","whiteSpace":"nowrap"}},
+    {"id":"type","shape":"text","label":"MQTT 配信図","x":732,"y":20,"w":196,"h":36,"parent":"notes","style":{"fontSize":17,"fontStyle":1,"fontColor":"#046460","align":"right","whiteSpace":"nowrap"}},
+    {"id":"caption","shape":"text","label":"site/+/temp の + は 1 階層に一致する。履歴保存には A と B の両方、現場表示には A だけが届く。","x":32,"y":508,"w":896,"h":36,"parent":"notes","style":{"fontSize":18,"fontStyle":0,"fontColor":"#354D5F","whiteSpace":"nowrap"}},
+    {"id":"pub-head","shape":"heading","label":"送信元","x":32,"y":104,"w":144,"parent":"body"},
+    {"id":"hub-head","shape":"heading","label":"中継","x":348,"y":104,"w":188,"parent":"body"},
+    {"id":"sub-head","shape":"heading","label":"購読者","x":752,"y":104,"w":176,"parent":"body"},
+    {"id":"broker","shape":"service","x":348,"y":152,"w":188,"h":296,"parent":"body","style":{"fontSize":19,"fontStyle":1,"fillColor":"#E5F5F1","strokeColor":"#046460","strokeWidth":2,"fontColor":"#192F42","spacing":2,"container":1}},
+    {"id":"mqtt-name","shape":"text","label":"MQTT\nブローカー","x":4,"y":64,"w":180,"h":72,"parent":"broker","style":{"fontSize":22,"fontStyle":1,"fontColor":"#046460","align":"center","whiteSpace":"nowrap"}},
+    {"id":"mqtt-job","shape":"text","label":"トピックと\n購読条件を照合","x":4,"y":152,"w":180,"h":80,"parent":"broker","style":{"fontSize":17,"fontStyle":0,"fontColor":"#192F42","align":"center","whiteSpace":"nowrap"}},
+    {"id":"pub-A","shape":"publisher","label":"計測器 A","x":32,"y":164,"parent":"body"},
+    {"id":"sub-A","shape":"subscriber","label":"現場表示","x":752,"y":152,"parent":"body"},
+    {"id":"action-A","shape":"action","label":"PUBLISH","x":188,"y":212,"parent":"body"},
+    {"id":"pub-B","shape":"publisher","label":"計測器 B","x":32,"y":348,"parent":"body"},
+    {"id":"sub-B","shape":"subscriber","label":"履歴保存","x":752,"y":336,"parent":"body"},
+    {"id":"action-B","shape":"action","label":"PUBLISH","x":188,"y":396,"parent":"body"},
+    {"id":"sub-note","shape":"text","label":"破線は購読の登録","x":544,"y":284,"w":204,"h":32,"parent":"body","style":{"fontSize":16,"fontStyle":0,"fontColor":"#445D6E","align":"center","whiteSpace":"nowrap"}}
+  ],
+  "edges": [
+    {"id":"publication-A","source":"pub-A","target":"broker","kind":"flow","exit":[1,0.5],"entry":[0,0.189189189],"label":"site/A/temp","offset":[0,-20],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F","fontSize":16,"fontColor":"#354D5F","labelBackgroundColor":"none","endSize":9,"fontFamily":"Consolas, Courier New, Yu Gothic UI, Meiryo, monospace"}},
+    {"id":"delivery-A","source":"broker","target":"sub-A","kind":"flow","exit":[1,0.108108108],"entry":[0,0.285714286],"label":"A のみを配信","offset":[0,-18],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#046460","fontSize":17,"fontColor":"#046460","labelBackgroundColor":"none","endSize":9}},
+    {"id":"subscription-A","source":"sub-A","target":"broker","kind":"dependency","exit":[0,0.714285714],"entry":[1,0.27027027],"label":"site/A/temp","offset":[0,18],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F","fontSize":16,"fontColor":"#354D5F","labelBackgroundColor":"none","endSize":9,"dashPattern":"5 3","fontFamily":"Consolas, Courier New, Yu Gothic UI, Meiryo, monospace"}},
+    {"id":"publication-B","source":"pub-B","target":"broker","kind":"flow","exit":[1,0.5],"entry":[0,0.810810811],"label":"site/B/temp","offset":[0,-20],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F","fontSize":16,"fontColor":"#354D5F","labelBackgroundColor":"none","endSize":9,"fontFamily":"Consolas, Courier New, Yu Gothic UI, Meiryo, monospace"}},
+    {"id":"delivery-B","source":"broker","target":"sub-B","kind":"flow","exit":[1,0.72972973],"entry":[0,0.285714286],"label":"A と B を配信","offset":[0,-18],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#046460","fontSize":17,"fontColor":"#046460","labelBackgroundColor":"none","endSize":9}},
+    {"id":"subscription-B","source":"sub-B","target":"broker","kind":"dependency","exit":[0,0.714285714],"entry":[1,0.891891892],"label":"site/+/temp","offset":[0,18],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F","fontSize":16,"fontColor":"#354D5F","labelBackgroundColor":"none","endSize":9,"dashPattern":"5 3","fontFamily":"Consolas, Courier New, Yu Gothic UI, Meiryo, monospace"}},
+    {"id":"rule-top","kind":"line","sourcePoint":[32,76],"targetPoint":[928,76],"style":{"strokeWidth":1.4,"strokeColor":"#C6D2D9"}},
+    {"id":"rule-end","kind":"line","sourcePoint":[32,496],"targetPoint":[928,496],"style":{"strokeWidth":1.4,"strokeColor":"#C6D2D9"}}
+  ]
+}

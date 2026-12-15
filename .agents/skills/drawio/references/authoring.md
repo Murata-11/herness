@@ -16,6 +16,7 @@ python scripts/drawio.py build draft.json -o draft.drawio
 python scripts/drawio.py template init flowchart-merge -o delivery.json
 python scripts/drawio.py build flowchart-loop -o loop.drawio
 python scripts/drawio.py build flowchart-triage -o triage.drawio
+python scripts/drawio.py build timing-signal -o timing.drawio
 python scripts/drawio.py build flowchart --label "start=書類を受領" -o quick.drawio
 ```
 
@@ -76,6 +77,7 @@ python scripts/drawio.py build flowchart --label "start=書類を受領" -o quic
 |グループ|`group` は透明な親。`zone` や `lane` は見出しを持つ親。子に `"parent":"親ID"` と指定する。グループ外を通る線は、通常は両端の共通祖先を親にする。|
 |属性行|`"shape":"entity","rows":[{"key":"PK","label":"id"},{"id":"fk","key":"FK","label":"customer_id"},"name"]`。既定 ID は `親ID.r1` から。`key` があれば別セル `行ID.key` にし、列の幅 `keyWidth` は既定 36。`rowHeight` は既定 28。`class` の属性・操作も行にできる。|
 |接続線|`source` と `target` は図形 ID。`id` を省くと `edge-1` から採番。後で修正する線には明示 ID が便利。`label` は線の意味、`kind` は `catalog` の候補。既定は `flow`。|
+|波形・目盛|`{"kind":"line","sourcePoint":[40,80],"points":[[96,80],[96,40]],"targetPoint":[160,40]}` は途中で立ち上がる線。端ごとに図形 ID か親からの座標を選ぶ。座標の端には `exit` / `entry` を付けない。座標を使う線は自動配置の対象外で、既定の親は先頭のレイヤー。グループ内に描くときは `parent` を指定。[波形や目盛を編集する例](engineering.md) を参照。|
 |接続位置|`exit` と `entry` は各図形の左上から幅・高さを 1 とした比率。`[1,0.5]` は右中央。指定点に直接接続するため、円やひし形では輪郭上の点か確認する。|
 |経路と文字|`"points":[[320,100],[320,264]]` は線の親座標系にある経由点。`"offset":[0,-16]` はラベルを 16 上へ移動。細かい位置は実際の描画で確認する。|
 |ER|`"kind":"er","cardinality":["1","0..*"]` は source 端に 1、target 端に 0 件以上。指定は `1`、`0..1`、`0..*`、`1..*`、`*`。最後は最小件数を定めない「多」。|

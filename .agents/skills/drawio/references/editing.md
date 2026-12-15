@@ -28,6 +28,7 @@ python scripts/drawio.py export revised.drawio --page page-1 -o review.png
 |ラベル、装飾、移動、サイズ|`{"op":"set","id":"box","move":[20,-8],"w":188,"h":76}`。絶対位置は `x`、`y` を使う。移動量と併用しない。親の変更は新しい親座標系に合わせて位置も直す。|
 |形の差し替え|`{"op":"set","id":"db","shape":"database"}`。`shape` や線の `kind` を変えると新しいスタイルで置換する。以前のスタイルを残すなら `style` で変更点だけ渡す。テキスト書式を変える場合はラベルも点検する。|
 |接続変更|`{"op":"set","id":"link","target":"next","points":[],"entry":[0,0.5]}`。空配列で経由点を解除。線の `parent` を変えたら経由点も新しい座標系にする。|
+|端点の移動|`{"op":"set","id":"link","targetPoint":[480,120]}` で終点を親座標に固定する。旧 `target` と `entry` を解除し、再び `target` を指定すると固定座標を消す。始点は `sourcePoint` と `source`。親を変えたら固定座標も更新する。|
 |追加|`add` に `node`、`edge`、`layer` のいずれか。編集では新規セルに ID、図形に `x,y` が必要。新しい線の親は既定で先頭レイヤー。グループ内の線は `parent` を指定できる。|
 |レイヤーの表示・ロック|`{"op":"set","id":"control","visible":false,"locked":true}` で既存レイヤーを非表示・ロック。追加時にも `layer` の中に同じ設定を書ける。`inspect` で状態を確認する。非表示の内容もファイルに残る。|
 |整列|`{"op":"align","ids":["a","b","c"],"axis":"middle"}`。先頭に合わせて `left / center / right / top / middle / bottom`。|

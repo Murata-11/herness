@@ -1,0 +1,51 @@
+{
+  "id": "fault-tree",
+  "title": "故障の木解析（FTA）",
+  "name": "計測結果を保存できない条件",
+  "purpose": "単独で起こる故障と、複数の原因が重なると起こる故障を論理ゲートで区別する。",
+  "tags": "故障の木 FTA フォールトツリー AND OR fault tree 故障解析 論理ゲート 頂上事象 基本事象",
+  "width": 960,
+  "height": 636,
+  "background": "#FFFFFF",
+  "layers": [
+    {"id":"grid-base","name":"区切り線"},
+    {"id":"body","name":"本体"},
+    {"id":"notes","name":"見出し・注記"}
+  ],
+  "shapes": {
+    "gate": {"base":"process","w":80,"h":60,"style":{"shape":"stencil(hZLdDoMgDIWfhnsHZvHeudsle4OqbBJRHODP3n6Q4qZk2W5Iv/Zw2hQIy00DAyc06aHjhJ0IpZerO1xmRswSxAbxGBDMwCuLuQm0gFJyrBirVctnUdtwRfQN18L6KisIy0uo2rtWY18jD+CVPurU5GdZ8F7o9Nw1PqPyMULtlYe9NODKC0VO1zrdyr9bZX+8ssjr51xpZJZGZj+9KqkMf5MLPotyEG/xpjTfsZASn2JrEatcCn8AK14=)","strokeColor":"#046460","strokeWidth":1.9,"fontColor":"#046460","fontStyle":1,"fontSize":16,"spacing":0,"spacingTop":3}},
+    "basic-event": {"base":"connector","w":64,"h":64,"style":{"fontSize":21,"fontStyle":1,"strokeColor":"#354D5F","strokeWidth":1.8,"fontColor":"#192F42","spacing":2}},
+    "description": {"base":"text","w":244,"h":36,"style":{"fontSize":18,"fontStyle":1,"fontColor":"#192F42","align":"center","whiteSpace":"nowrap"}},
+    "logic": {"base":"text","h":36,"style":{"fontSize":17,"fontStyle":0,"fontColor":"#046460","whiteSpace":"nowrap"}}
+  },
+  "nodes": [
+    {"id":"title","shape":"text","label":"計測結果を保存できない条件","x":32,"y":16,"w":696,"h":44,"parent":"notes","style":{"fontSize":27,"fontStyle":1,"fontColor":"#192F42","whiteSpace":"nowrap"}},
+    {"id":"type","shape":"text","label":"故障の木解析（FTA）","x":732,"y":20,"w":196,"h":36,"parent":"notes","style":{"fontSize":17,"fontStyle":1,"fontColor":"#046460","align":"right","whiteSpace":"nowrap"}},
+    {"id":"caption","shape":"text","label":"保存に失敗するのは、記録処理が停止中（A）か、主・予備がともに故障中（B かつ C）のとき。","x":32,"y":580,"w":896,"h":36,"parent":"notes","style":{"fontSize":18,"fontStyle":0,"fontColor":"#354D5F","whiteSpace":"nowrap"}},
+    {"id":"top","shape":"service","label":"計測結果を保存できない","x":296,"y":100,"w":368,"h":56,"parent":"body","style":{"fontSize":21,"fontStyle":1,"fillColor":"#E5F5F1","strokeColor":"#046460","strokeWidth":1.6,"fontColor":"#046460","spacing":2}},
+    {"id":"or-gate","shape":"gate","label":"OR","x":440,"y":176,"parent":"body"},
+    {"id":"and-gate","shape":"gate","label":"AND","x":608,"y":348,"parent":"body","style":{"shape":"stencil(fZFLDsIgEIZPw9LEQtJ0a2pdegdK0ZJSaIC+bi9kiBaibsh8M/88QaS2PZ04wmdFR47IFWF8uYfXu1bg6gzYA5YRqZ04c+BbqBG0lRwi1hk98FV0LqYI1XMjXIiSBpG6pWx4Gj2rDniiQRmsUS9hmA3yYqc9aXwDpRTqp5KURyWbDRQtUm3EU4HBseF03x3nApIJyLd26WDVvx2Y1Ja/yRufQ3jIr/TQhicspIRTH0vkKu+CLybNCw==)"}},
+    {"id":"both","shape":"service","label":"両方の保存先が使用不能","x":492,"y":276,"w":312,"h":52,"parent":"body","style":{"fontSize":18,"fontStyle":1,"fillColor":"#F2F6F8","strokeColor":"#354D5F","strokeWidth":1.6,"fontColor":"#192F42","spacing":2}},
+    {"id":"or-meaning","shape":"logic","label":"いずれかが発生","x":536,"y":188,"w":200,"parent":"body"},
+    {"id":"and-meaning","shape":"logic","label":"両方が発生","x":708,"y":360,"w":180,"parent":"body"},
+    {"id":"cause-A","shape":"group","parent":"body","x":70,"y":448,"w":244,"h":104},
+    {"id":"event-A","shape":"basic-event","label":"A","x":90,"y":0,"parent":"cause-A"},
+    {"id":"desc-A","shape":"description","label":"記録処理が停止","x":0,"y":68,"parent":"cause-A"},
+    {"id":"cause-B","shape":"group","parent":"body","x":370,"y":448,"w":244,"h":104},
+    {"id":"event-B","shape":"basic-event","label":"B","x":90,"y":0,"parent":"cause-B"},
+    {"id":"desc-B","shape":"description","label":"主保存先が故障","x":0,"y":68,"parent":"cause-B"},
+    {"id":"cause-C","shape":"group","parent":"body","x":682,"y":448,"w":244,"h":104},
+    {"id":"event-C","shape":"basic-event","label":"C","x":90,"y":0,"parent":"cause-C"},
+    {"id":"desc-C","shape":"description","label":"予備の保存先が故障","x":0,"y":68,"parent":"cause-C"}
+  ],
+  "edges": [
+    {"id":"top-output","source":"top","target":"or-gate","kind":"line","exit":[0.5,1],"entry":[0.5,0],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F"}},
+    {"id":"left-cause","source":"or-gate","target":"event-A","kind":"line","exit":[0.25,0.875],"entry":[0.5,0],"points":[[460,256],[192,256]],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F"}},
+    {"id":"right-cause","source":"or-gate","target":"both","kind":"line","exit":[0.75,0.875],"entry":[0.5,0],"points":[[500,256],[648,256]],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F"}},
+    {"id":"both-output","source":"both","target":"and-gate","kind":"line","exit":[0.5,1],"entry":[0.5,0],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F"}},
+    {"id":"main-failure","source":"and-gate","target":"event-B","kind":"line","exit":[0.25,1],"entry":[0.5,0],"points":[[628,428],[492,428]],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F"}},
+    {"id":"standby-failure","source":"and-gate","target":"event-C","kind":"line","exit":[0.75,1],"entry":[0.5,0],"points":[[668,428],[804,428]],"style":{"edgeStyle":"none","strokeWidth":1.85,"strokeColor":"#354D5F"}},
+    {"id":"rule-top","kind":"line","sourcePoint":[32,76],"targetPoint":[928,76],"style":{"strokeWidth":1.4,"strokeColor":"#C6D2D9"}},
+    {"id":"rule-end","kind":"line","sourcePoint":[32,568],"targetPoint":[928,568],"style":{"strokeWidth":1.4,"strokeColor":"#C6D2D9"}}
+  ]
+}

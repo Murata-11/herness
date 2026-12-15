@@ -1,0 +1,60 @@
+{
+  "id": "memory-map",
+  "title": "フラッシュメモリの領域図",
+  "name": "フラッシュメモリの領域分割（1 MiB）",
+  "purpose": "領域の開始位置、サイズと更新対象を照合し、隙間や重なりを確認する。",
+  "tags": "メモリマップ フラッシュ パーティション 更新 flash memory map OTA アドレス 容量 オフセット 更新スロット partition",
+  "width": 960,
+  "height": 644,
+  "background": "#FFFFFF",
+  "layers": [
+    {"id":"grid-base","name":"目盛・枠"},
+    {"id":"body","name":"本体"},
+    {"id":"notes","name":"見出し・注記"}
+  ],
+  "shapes": {
+    "heading": {"base":"text","h":32,"style":{"fontSize":17,"fontStyle":1,"fontColor":"#445D6E","whiteSpace":"nowrap"}},
+    "region": {"base":"service","w":320,"style":{"fontSize":20,"fontStyle":1,"fillColor":"#F2F6F8","strokeColor":"#354D5F","strokeWidth":1.6,"fontColor":"#192F42","spacing":2}},
+    "capacity": {"base":"text","w":132,"h":40,"style":{"fontSize":19,"fontStyle":1,"fontColor":"#192F42","whiteSpace":"nowrap","fontFamily":"Consolas, Courier New, Yu Gothic UI, Meiryo, monospace"}},
+    "usage": {"base":"text","w":192,"h":40,"style":{"fontSize":18,"fontStyle":0,"fontColor":"#354D5F","whiteSpace":"nowrap"}},
+    "address": {"base":"text","w":128,"h":32,"style":{"fontSize":18,"fontStyle":0,"fontColor":"#354D5F","whiteSpace":"nowrap","fontFamily":"Consolas, Courier New, Yu Gothic UI, Meiryo, monospace"}}
+  },
+  "nodes": [
+    {"id":"title","shape":"text","label":"フラッシュメモリの領域分割（1 MiB）","x":32,"y":16,"w":696,"h":44,"parent":"notes","style":{"fontSize":27,"fontStyle":1,"fontColor":"#192F42","whiteSpace":"nowrap"}},
+    {"id":"type","shape":"text","label":"メモリマップ","x":732,"y":20,"w":196,"h":36,"parent":"notes","style":{"fontSize":17,"fontStyle":1,"fontColor":"#046460","align":"right","whiteSpace":"nowrap"}},
+    {"id":"caption","shape":"text","label":"先頭を 0 としたオフセット。下端の 0x100000 は領域外で、最終バイトは 0x0FFFFF。","x":32,"y":588,"w":896,"h":36,"parent":"notes","style":{"fontSize":18,"fontStyle":0,"fontColor":"#354D5F","whiteSpace":"nowrap"}},
+    {"id":"head-0","shape":"heading","label":"オフセット","x":32,"y":92,"w":164,"parent":"body"},
+    {"id":"head-1","shape":"heading","label":"領域名","x":208,"y":92,"w":320,"parent":"body","style":{"align":"center"}},
+    {"id":"head-2","shape":"heading","label":"容量","x":572,"y":92,"w":120,"parent":"body"},
+    {"id":"head-3","shape":"heading","label":"用途","x":736,"y":92,"w":192,"parent":"body"},
+    {"id":"boot","shape":"region","label":"ブート領域","x":208,"y":152,"h":48,"parent":"body"},
+    {"id":"boot-size","shape":"capacity","label":"128 KiB","x":572,"y":156,"parent":"body"},
+    {"id":"boot-purpose","shape":"usage","label":"起動処理","x":736,"y":156,"parent":"body"},
+    {"id":"slot-a","shape":"region","label":"スロット A","x":208,"y":200,"h":144,"parent":"body","style":{"fillColor":"#FFFFFF"}},
+    {"id":"slot-a-size","shape":"capacity","label":"384 KiB","x":572,"y":252,"parent":"body"},
+    {"id":"slot-a-purpose","shape":"usage","label":"現在の起動元","x":736,"y":252,"parent":"body"},
+    {"id":"slot-b","shape":"region","label":"スロット B","x":208,"y":344,"h":144,"parent":"body","style":{"fillColor":"#E5F5F1","strokeColor":"#046460","fontColor":"#046460"}},
+    {"id":"slot-b-size","shape":"capacity","label":"384 KiB","x":572,"y":396,"parent":"body","style":{"fontColor":"#046460"}},
+    {"id":"slot-b-purpose","shape":"usage","label":"更新の書込先","x":736,"y":396,"parent":"body","style":{"fontStyle":1,"fontColor":"#046460"}},
+    {"id":"cfg","shape":"region","label":"設定領域","x":208,"y":488,"h":48,"parent":"body"},
+    {"id":"cfg-size","shape":"capacity","label":"128 KiB","x":572,"y":492,"parent":"body"},
+    {"id":"cfg-purpose","shape":"usage","label":"設定値の保持","x":736,"y":492,"parent":"body"},
+    {"id":"offset-0","shape":"address","label":"0x000000","x":32,"y":136,"parent":"body"},
+    {"id":"offset-1","shape":"address","label":"0x020000","x":32,"y":184,"parent":"body"},
+    {"id":"offset-2","shape":"address","label":"0x080000","x":32,"y":328,"parent":"body"},
+    {"id":"offset-3","shape":"address","label":"0x0E0000","x":32,"y":472,"parent":"body"},
+    {"id":"offset-4","shape":"address","label":"0x100000","x":32,"y":520,"parent":"body"}
+  ],
+  "edges": [
+    {"id":"rule-top","kind":"line","sourcePoint":[32,76],"targetPoint":[928,76],"style":{"strokeWidth":1.4,"strokeColor":"#C6D2D9"}},
+    {"id":"rule-end","kind":"line","sourcePoint":[32,576],"targetPoint":[928,576],"style":{"strokeWidth":1.4,"strokeColor":"#C6D2D9"}},
+    {"id":"bound-0","kind":"line","sourcePoint":[152,152.0],"targetPoint":[208,152.0],"style":{"strokeWidth":1.4,"strokeColor":"#71828D"}},
+    {"id":"bound-1","kind":"line","sourcePoint":[152,200.0],"targetPoint":[208,200.0],"style":{"strokeWidth":1.4,"strokeColor":"#71828D"}},
+    {"id":"sep-1","kind":"line","sourcePoint":[552,200.0],"targetPoint":[928,200.0],"style":{"strokeWidth":1.1,"strokeColor":"#C6D2D9"}},
+    {"id":"bound-2","kind":"line","sourcePoint":[152,344.0],"targetPoint":[208,344.0],"style":{"strokeWidth":1.4,"strokeColor":"#71828D"}},
+    {"id":"sep-2","kind":"line","sourcePoint":[552,344.0],"targetPoint":[928,344.0],"style":{"strokeWidth":1.1,"strokeColor":"#C6D2D9"}},
+    {"id":"bound-3","kind":"line","sourcePoint":[152,488.0],"targetPoint":[208,488.0],"style":{"strokeWidth":1.4,"strokeColor":"#71828D"}},
+    {"id":"sep-3","kind":"line","sourcePoint":[552,488.0],"targetPoint":[928,488.0],"style":{"strokeWidth":1.1,"strokeColor":"#C6D2D9"}},
+    {"id":"bound-4","kind":"line","sourcePoint":[152,536.0],"targetPoint":[208,536.0],"style":{"strokeWidth":1.4,"strokeColor":"#71828D"}}
+  ]
+}

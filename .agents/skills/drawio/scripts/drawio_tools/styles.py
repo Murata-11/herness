@@ -175,6 +175,9 @@ def edge_style(edge, *, accent=ACCENT):
     if kind not in EDGES:
         raise Problem(f"unknown connector {kind!r}. Use 'line' with a custom style.")
     style = combine(EDGE, EDGES[kind][-1])
+    if "sourcePoint" in edge or "targetPoint" in edge:
+        # A ruler or waveform has an explicit path. Do not re-route it in Desktop.
+        style["edgeStyle"] = "none"
     if "cardinality" in edge or kind == "er":
         ends = edge.get("cardinality")
         if not isinstance(ends, list) or len(ends) != 2 or any(v not in CARDINALITY for v in ends):

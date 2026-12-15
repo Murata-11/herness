@@ -2,7 +2,8 @@
 name: drawio
 description: >-
   Create, edit, inspect and validate editable draw.io / diagrams.net (.drawio) diagrams.
-  draw.io でフロー図、構成図、ER 図、UML、業務フローなどを作成・修正するとき、
+  draw.io でフロー図、構成図、ER 図、UML、業務フロー、信号波形、RTOS 実行時間図、
+  パケット構造図、メモリマップ、FTA、C4、配置図、DFD、MQTT 配信図を作成・修正するとき、
   AWS / VPC / マルチ AZ などの図形・アイコンを選ぶとき、既存の配色や配置を整えるとき、
   好みを記録してテンプレートを改善するときに使う。
   ほかの作図ツールや出力形式が指定された場合はその指定を優先する。
@@ -17,6 +18,7 @@ description: >-
 - 手順や分岐ならフロー、担当の受け渡しならレーン、時系列ならシーケンス、実体間の制約なら ER を出発点にする。同じ DB でも構成図ならストア、ER 図なら属性を持つ表、時系列なら参加者になる。[基本操作と図形の使い分け](references/design.md) に記法の違いと一次資料がある。
 - フローチャートは分岐の先で選ぶ。片方を選んで合流する基本形は `flowchart-merge`、修正後に確認へ戻る差し戻しは `flowchart`、未処理分を繰り返す反復は `flowchart-loop`、対処ごとに終わる切り分けは `flowchart-triage`。[4 種類の使い分け](references/design.md#フローチャートの選び方) を参照。
 - 組み込みの状態遷移は [図と表を共通定義から作る手順](references/state-machines.md) を参照。イベント駆動のスレッドは `state-event`、OS の実行状態は `state-rtos`、応答期限と再送は `state-retry`、階層型の運転モードは `state-hierarchical`。JSON の `stateMachine` を更新して `build` すると、状態遷移図と状態遷移表が同じファイルにできる。未定義の組み合わせは両方に「未確定」と表示する。
+- 信号の時間差は `timing-signal`、CPU の占有時間は `timeline-rtos`、応答の有無による分岐は `sequence-alt` を使う。[組み込み・システム設計の 10 図](references/engineering.md) にパケット、メモリ、故障の木、C4、配置、DFD、MQTT の使い分けと、値を変えたときに調整する箇所がある。
 - 構成図は [構成図の読み順と所属範囲](references/architecture.md) を参照。主経路を先に通し、同じ役割を同じ列または行に置く。AWS ならサービスの記号、個々のリソース、所属を示す枠を選び分ける。AZ を上下に並べる例は `aws-multi-az`、左右に並べる例は `aws-web`。枠だけ作るなら `template zones --az "AZ A" --az "AZ B" --subnet private -o base.json`。
 - `suggest` は候補と理由を探す補助。適合しない部分は捨ててよい。テンプレートに合わなければ、白紙の JSON、独自の `shapes`、`native:図形名`、スタイル、グループ、ローカル画像を組み合わせる。必要なら draw.io の XML を直接作成・編集して検証する。
 - 製品名が重要なら [アイコンの検索・取得](references/icons.md) を参照。内蔵 ID は検索して確かめる。正式な配布版の指定があれば公式パックを使う。似た製品への無断の置換は避ける。

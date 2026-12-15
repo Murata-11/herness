@@ -128,19 +128,31 @@ def _caption(cell, style, box):
 
 def _segments(cell, style, boxes):
     """Only test orthogonal runs whose location is known without a router."""
-    a, b = (boxes.get(cell.xml.get(end)) for end in ("source", "target"))
-    if not a or not b or cell.geom is None or style.get("curved") == "1":
+    if cell.geom is None or style.get("curved") == "1":
         return
     points = cell.geom.findall("./Array[@as='points']/mxPoint")
     if points and style.get("edgeStyle") != "none":
         return
 
-    def port(box, name):
+    def port(end, name):
+        key = cell.xml.get(end)
+        if key is None:
+            point = cell.geom.find(f"./mxPoint[@as='{end}Point']")
+            if point is None:
+                return None
+            px, py, _, _ = boxes[cell.id]
+            return px + _number(point, "x"), py + _number(point, "y")
+        if key not in boxes:
+            return None
+        box = boxes[key]
         x, y, w, h = box
         return x + w * _number(style, name + "X", 0.5), y + h * _number(style, name + "Y", 0.5)
 
+    a, b = port("source", "exit"), port("target", "entry")
+    if a is None or b is None:
+        return
     x, y, _, _ = boxes[cell.id]
-    path = [port(a, "exit"), *((x + _number(p, "x"), y + _number(p, "y")) for p in points), port(b, "entry")]
+    path = [a, *((x + _number(p, "x"), y + _number(p, "y")) for p in points), b]
     for (x1, y1), (x2, y2) in zip(path, path[1:], strict=False):
         if (abs(x2 - x1) < 0.1) != (abs(y2 - y1) < 0.1):
             yield min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2)

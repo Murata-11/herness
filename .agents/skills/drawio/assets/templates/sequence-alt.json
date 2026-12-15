@@ -1,0 +1,43 @@
+{
+  "id": "sequence-alt",
+  "title": "シーケンス図の条件分岐（alt）",
+  "name": "計測値の読出しとタイムアウト",
+  "purpose": "共通の要求と、応答の有無で分かれる二つの結果を alt で示す。",
+  "tags": "シーケンス alt 分岐 タイムアウト sequence timeout シーケンス図 複合フラグメント 応答 UML alternative",
+  "width": 960,
+  "height": 676,
+  "background": "#FFFFFF",
+  "layers": [
+    {"id":"grid-base","name":"目盛・枠"},
+    {"id":"body","name":"本体"},
+    {"id":"notes","name":"見出し・注記"}
+  ],
+  "shapes": {
+    "participant": {"base":"lifeline","w":216,"h":488,"style":{"fontSize":19,"fontStyle":1,"fillColor":"#F2F6F8","strokeColor":"#354D5F","strokeWidth":1.5,"fontColor":"#192F42","spacing":2,"size":48,"spacingTop":9}},
+    "guard": {"base":"text","h":32,"style":{"fontSize":17,"fontStyle":1,"fontColor":"#046460","whiteSpace":"nowrap"}}
+  },
+  "nodes": [
+    {"id":"title","shape":"text","label":"計測値の読出しとタイムアウト","x":32,"y":16,"w":696,"h":44,"parent":"notes","style":{"fontSize":27,"fontStyle":1,"fontColor":"#192F42","whiteSpace":"nowrap"}},
+    {"id":"type","shape":"text","label":"UML シーケンス図","x":732,"y":20,"w":196,"h":36,"parent":"notes","style":{"fontSize":17,"fontStyle":1,"fontColor":"#046460","align":"right","whiteSpace":"nowrap"}},
+    {"id":"caption","shape":"text","label":"計測器への送信から 50 ms 以内なら測定値を返し、応答がなければ呼出元に失敗を返す。","x":32,"y":620,"w":896,"h":36,"parent":"notes","style":{"fontSize":18,"fontStyle":0,"fontColor":"#354D5F","whiteSpace":"nowrap"}},
+    {"id":"ui","shape":"participant","label":"表示アプリ","x":44,"y":104,"parent":"body"},
+    {"id":"reader","shape":"participant","label":"収集サービス","x":372,"y":104,"parent":"body","style":{"fillColor":"#E5F5F1","strokeColor":"#046460","fontColor":"#046460"}},
+    {"id":"device","shape":"participant","label":"計測器","x":700,"y":104,"parent":"body"},
+    {"id":"alt-frame","shape":"service","x":52,"y":276,"w":856,"h":292,"parent":"grid-base","style":{"fontSize":19,"fontStyle":1,"fillColor":"none","strokeColor":"#354D5F","strokeWidth":1.6,"fontColor":"#192F42","spacing":2}},
+    {"id":"alt-op","shape":"text","label":"alt","x":60,"y":276,"w":44,"h":32,"parent":"notes","style":{"fontSize":18,"fontStyle":1,"fontColor":"#192F42","align":"center","whiteSpace":"nowrap","fontFamily":"Consolas, Courier New, Yu Gothic UI, Meiryo, monospace"}},
+    {"id":"ok-condition","shape":"guard","label":"[ 50 ms 以内に応答あり ]","x":180,"y":288,"w":272,"parent":"notes"},
+    {"id":"timeout-condition","shape":"guard","label":"[ 50 ms 以内に応答なし ]","x":180,"y":448,"w":284,"parent":"notes","style":{"fontColor":"#94401E"}},
+    {"id":"timer","shape":"text","label":"待機を終了","x":504,"y":500,"w":180,"h":32,"parent":"notes","style":{"fontSize":17,"fontStyle":0,"fontColor":"#94401E","whiteSpace":"nowrap"}}
+  ],
+  "edges": [
+    {"id":"read","source":"ui","target":"reader","kind":"call","exit":[0.5,0.196721311],"entry":[0.5,0.196721311],"label":"現在値を要求","offset":[0,-17],"style":{"strokeWidth":1.85,"strokeColor":"#354D5F","fontSize":17,"fontColor":"#354D5F","labelBackgroundColor":"none","endSize":9,"dashPattern":"5 3"}},
+    {"id":"query","source":"reader","target":"device","kind":"call","exit":[0.5,0.303278689],"entry":[0.5,0.303278689],"label":"読出し要求  ID 27","offset":[0,-17],"style":{"strokeWidth":1.85,"strokeColor":"#354D5F","fontSize":17,"fontColor":"#354D5F","labelBackgroundColor":"none","endSize":9,"dashPattern":"5 3"}},
+    {"id":"answer","source":"device","target":"reader","kind":"reply","exit":[0.5,0.516393443],"entry":[0.5,0.516393443],"label":"ID 27 の測定値","offset":[0,-17],"style":{"strokeWidth":1.85,"strokeColor":"#046460","fontSize":17,"fontColor":"#046460","labelBackgroundColor":"none","endSize":9,"dashPattern":"5 3"}},
+    {"id":"ok","source":"reader","target":"ui","kind":"reply","exit":[0.5,0.614754098],"entry":[0.5,0.614754098],"label":"測定値  23.1 °C","offset":[0,-17],"style":{"strokeWidth":1.85,"strokeColor":"#046460","fontSize":17,"fontColor":"#046460","labelBackgroundColor":"none","endSize":9,"dashPattern":"5 3"}},
+    {"id":"timeout","source":"reader","target":"ui","kind":"reply","exit":[0.5,0.87704918],"entry":[0.5,0.87704918],"label":"タイムアウト","offset":[0,-17],"style":{"strokeWidth":1.85,"strokeColor":"#94401E","fontSize":17,"fontColor":"#94401E","labelBackgroundColor":"none","endSize":9,"dashPattern":"5 3"}},
+    {"id":"rule-top","kind":"line","sourcePoint":[32,76],"targetPoint":[928,76],"style":{"strokeWidth":1.4,"strokeColor":"#C6D2D9"}},
+    {"id":"rule-end","kind":"line","sourcePoint":[32,608],"targetPoint":[928,608],"style":{"strokeWidth":1.4,"strokeColor":"#C6D2D9"}},
+    {"id":"alt-corner","kind":"line","sourcePoint":[52,312],"targetPoint":[116,276],"points":[[100,312],[116,296]],"style":{"strokeWidth":1.6,"strokeColor":"#354D5F"}},
+    {"id":"else-line","kind":"line","sourcePoint":[52,432],"targetPoint":[908,432],"style":{"strokeWidth":1.7,"strokeColor":"#71828D","dashed":1,"dashPattern":"6 4"}}
+  ]
+}

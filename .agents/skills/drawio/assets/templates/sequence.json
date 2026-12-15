@@ -1,7 +1,7 @@
 {
   "name": "注文登録の呼び出し順",
   "purpose": "参加者ごとにライフラインを並べ、同期呼び出しと応答を時系列に示す。",
-  "tags": "UML シーケンス 通信 時系列 呼び出し 応答 メッセージ API sequence lifeline request response",
+  "tags": "UML シーケンス シーケンス図 通信 時系列 呼び出し 応答 メッセージ API sequence lifeline request response",
   "width": 784,
   "height": 456,
   "background": "#FFFFFF",
