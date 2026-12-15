@@ -19,7 +19,7 @@ python scripts/drawio.py build flowchart-triage -o triage.drawio
 python scripts/drawio.py build flowchart --label "start=書類を受領" -o quick.drawio
 ```
 
-`--label ID=TEXT` は単一ページの明示 ID を差し替える。例の内容を丸ごと採用する前に、不要な要素を除き、経路や条件が依頼と一致するか確かめる。例は [assets/templates](../assets/templates) にある。[フローチャート 4 種類](design.md#フローチャートの選び方) や `swimlane`、`er`、`class`、`sequence`、`state`、`architecture`、`aws-multi-az`、`aws-web`、`aws-api`、`network`、`kubernetes` を任意に混ぜてもよい。
+`--label ID=TEXT` は単一ページの明示 ID を差し替える。[組み込みの状態遷移 4 種類](state-machines.md) では状態 ID・イベント ID の表示名を図と表の両方で差し替える。例の内容を丸ごと採用する前に、不要な要素を除き、経路や条件が依頼と一致するか確かめる。例は [assets/templates](../assets/templates) にある。[フローチャート 4 種類](design.md#フローチャートの選び方) や `swimlane`、`er`、`class`、`sequence`、`state`、`architecture`、`aws-multi-az`、`aws-web`、`aws-api`、`network`、`kubernetes` を任意に混ぜてもよい。
 
 `sheet` は基本図形、線、アイコン、`native:NAME`、`asset:NAME` を任意の組み合わせで並べる。`--columns 2` で 2 列にできる。サイズは比較用に調整するため、実際の既定寸法は `catalog ID` を見る。ID を省いた `sheet -o symbols.drawio` は業務フロー（`steps`）、構成（`systems`）、データと UML（`models`）、線と ER の多重度（`links`）、アイコンの例（`icons`）、AWS の境界（`aws-groups`）とリソース（`aws-resources`）の 7 ページ。例えば `export symbols.drawio --page links -o arrows.png` で線だけを描画できる。
 
@@ -70,6 +70,7 @@ python scripts/drawio.py build flowchart --label "start=書類を受領" -o quic
 |---|---|
 |単一ページ|`nodes` が必須で空配列も可。`id`、`name`、`width`、`height`、`background`、`direction`、`gap`、`mainPath`、`accent`、`shapes`、`layers`、`edges` は任意。図全体のサイズは余白付きの自動値も使える。|
 |複数ページ|`{"pages":[{"id":"overview","name":"概要","nodes":[]},{"id":"detail","name":"詳細","nodes":[]}]}`。外側から `shapes`、`direction`、`gap`、`accent` を継承できる。ページ間で同じセル ID を使える。|
+|状態遷移図と状態遷移表|`stateMachine` に `states`、`events`、`transitions` を記述し、`build` で 2 ページを生成する。[定義と変更例](state-machines.md#共通定義の書き方) を参照。|
 |レイヤー|`"layers":[{"id":"base","name":"本体"},{"id":"ops","name":"運用","visible":false,"locked":true}]`。先頭が既定の親。省略時は `1`。モデルのルートは `0`。|
 |図形|`id` はページ内で一意の文字列。`label` はプレーンテキストで改行は `\n`。`shape` の既定は `process`。`x,y` は親の左上を原点とする。`w,h` は正の数。位置・サイズの単位はモデル座標。|
 |グループ|`group` は透明な親。`zone` や `lane` は見出しを持つ親。子に `"parent":"親ID"` と指定する。グループ外を通る線は、通常は両端の共通祖先を親にする。|

@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 from .common import Problem, clean_text, number, pair, records
 from .document import Drawing
 from .layout import extent, layout
+from .state_diagrams import state_pages
 from .styles import ACCENT, edge_style, encoded, label_value, node_style, style_parts
 
 
@@ -235,14 +236,22 @@ def _build_page(page, defaults, assets, wrapper, accent):
         model.set("background", clean_text(page["background"]))
 
 
-def build(spec, assets=None, *, accent=None):
+def page_specs(spec):
+    """Expand model-driven documents without changing their reusable JSON source."""
     if not isinstance(spec, dict):
-        raise Problem("Expected a JSON object with nodes or pages")
+        raise Problem("Expected a JSON object with nodes, pages or stateMachine")
+    if "stateMachine" in spec:
+        return state_pages(spec)
     if "pages" in spec and ("nodes" in spec or "edges" in spec):
         raise Problem("Move nodes and edges into the corresponding page")
     pages = records(spec.get("pages", [spec]), "pages")
     if not pages:
         raise Problem("pages must not be empty")
+    return pages
+
+
+def build(spec, assets=None, *, accent=None):
+    pages = page_specs(spec)
     xml = ET.Element("mxfile", host="app.diagrams.net")
     seen = set()
     for i, page in enumerate(pages, 1):

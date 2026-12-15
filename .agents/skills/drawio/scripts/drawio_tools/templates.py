@@ -61,11 +61,18 @@ def save_template(profile, name, source, *, title=None, purpose=None, tags=None,
 
 
 def relabel(spec, labels):
-    """Quick single-page title/label substitutions without placeholder languages."""
+    """Replace model names before expansion, or explicit labels on a single page."""
     if not labels:
         return
     if not isinstance(spec, dict):
         raise Problem("Expected a JSON object with nodes or pages")
+    if "stateMachine" in spec:
+        model = spec["stateMachine"]
+        if not isinstance(model, dict):
+            raise Problem("stateMachine must be an object")
+        items = records(model.get("states"), "states") + records(model.get("events"), "events")
+        _replace_labels(items, labels)
+        return
     pages = records(spec.get("pages", [spec]), "pages")
     if len(pages) != 1:
         raise Problem("For multi-page diagrams edit the JSON or use edit --page")
@@ -73,7 +80,11 @@ def relabel(spec, labels):
     nodes = records(page.get("nodes"), "nodes")
     edges = records(page.get("edges", []), "edges")
     rows = [row for n in nodes for row in n.get("rows", []) if isinstance(row, dict)]
-    mapping = {item.get("id"): item for item in nodes + edges + rows}
+    _replace_labels(nodes + edges + rows, labels)
+
+
+def _replace_labels(items, labels):
+    mapping = {item.get("id"): item for item in items}
     for key, label in labels.items():
         if key not in mapping:
             raise Problem(f"unknown label id {key!r}")

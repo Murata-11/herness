@@ -1,7 +1,7 @@
 {
   "name": "注文の状態遷移",
   "purpose": "注文がとどまる状態と、各遷移を引き起こすイベントを示す。",
-  "tags": "状態 ステータス ライフサイクル 遷移 イベント UML state transition lifecycle",
+  "tags": "状態 状態図 状態遷移 状態遷移図 ステータス ライフサイクル 遷移 イベント UML state transition lifecycle",
   "width": 944,
   "height": 320,
   "background": "#FFFFFF",

@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
+from .build import page_specs
 from .common import Problem, clean_text, number, records, valid_name
 from .document import cell_index
 from .icons import icon_index, icon_shape
@@ -50,7 +51,7 @@ def appearance_from_spec(spec, node_id, page=None):
     """Retain only reusable drawing properties, never the original node or label."""
     if not isinstance(spec, dict):
         raise Problem("--from-spec needs a diagram JSON object")
-    pages = records(spec.get("pages", [spec]), "pages")
+    pages = page_specs(spec)
     if page:
         pages = [
             p

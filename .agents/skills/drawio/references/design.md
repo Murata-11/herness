@@ -28,7 +28,7 @@
 |[ER 図](https://www.drawio.com/docs/tutorials/crows-foot-notation/) の各端は何件か|`entity` + `rows` と `kind=er`|カラスの足のある側が「多」。○ は省略可、縦棒は 1。主キー・外部キーと、両方向に読んだ多重度が一致するか確認。未確定なら推測せず、普通の関連線に未確定と書く。|
 |[クラスの責務](https://www.drawio.com/docs/diagram-types/uml/class-diagrams/) と関係は何か|`class` の属性・操作区画、`inheritance`、`realization`、`composition`、`aggregation`|白三角は親やインターフェース側。ひし形は全体側。合成は黒、集約は白。単なる利用は依存。|
 |[誰がいつ呼ぶか](https://www.drawio.com/docs/diagram-types/uml/sequence-diagrams/)|`lifeline`、`activation`、`call`、`message`、`reply`|左から参加者、上から時間。同期は塗り三角、非同期は開いた矢印、応答は破線。|
-|[状態](https://www.drawio.com/docs/diagram-types/uml/) は何をきっかけに変わるか|`initial`、`state`、`final`|状態はとどまる条件、遷移線は出来事とガード。|
+|[状態](https://www.drawio.com/docs/diagram-types/uml/) は何をきっかけに変わるか|`initial`、`state`、`final`|状態はとどまる条件、遷移線は出来事とガード。組み込みでは [4 種類の状態遷移図と表](state-machines.md) でイベントの扱いを点検する。|
 |[利用者の目的](https://www.drawio.com/docs/diagram-types/uml/use-case-diagrams/) は何か|`actor`、`usecase`、`zone`、`line`|システムの境界を枠で示し、外部の役割と、実現したい目的を記した楕円を結ぶ。|
 
 ## フローチャートの選び方

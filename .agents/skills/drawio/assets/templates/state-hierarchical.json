@@ -1,0 +1,47 @@
+{
+  "name": "機器の運転モード　／　階層状態機械",
+  "purpose": "運転中の全工程が共有する異常停止と、原因解消後に最初に入る子状態を図と表で確認する。",
+  "tags": "状態 遷移 状態図 状態遷移 状態遷移図 状態遷移表 階層 階層型 親状態 子状態 複合状態 共通遷移 共通処理 運転モード 異常停止 機器異常 復帰 復旧 state hierarchical composite nested hsm fault recovery",
+  "question": "どの工程で異常が起きても、同じ停止処理に移れるか",
+  "scope": "外枠から出る矢印は各工程に共通。内側の黒丸は運転を再開するときに最初に入る状態を示す。",
+  "stateMachine": {
+    "initial": "normal",
+    "states": [
+      {"id":"normal","label":"運転中","initial":"cycle","x":108,"y":8,"w":904,"h":248},
+      {"id":"cycle","label":"周期待ち","parent":"normal","x":88,"y":88,"w":160,"h":72},
+      {"id":"busy","label":"計測中","parent":"normal","x":392,"y":88,"w":160,"h":72},
+      {"id":"saving","label":"記録中","parent":"normal","x":696,"y":88,"w":160,"h":72},
+      {"id":"halt","label":"異常停止","emphasis":true,"x":704,"y":336,"w":192,"h":80}
+    ],
+    "events": [
+      {"id":"tick","label":"周期到来"},
+      {"id":"measured","label":"計測完了"},
+      {"id":"saved","label":"記録完了"},
+      {"id":"fault","label":"機器異常"},
+      {"id":"recover","label":"復旧要求"}
+    ],
+    "transitions": [
+      {"source":"normal","event":"fault","target":"halt","action":"I/O を停止","emphasis":true,"exit":[0.76549,1],"entry":[0.5,0],"offset":[108,0]},
+      {"source":"normal","event":"recover","status":"stay","action":"無視"},
+
+      {"source":"cycle","event":"tick","target":"busy","exit":[1,0.5],"entry":[0,0.5],"offset":[0,-20]},
+      {"source":"cycle","event":"measured","status":"stay","action":"破棄"},
+      {"source":"cycle","event":"saved","status":"stay","action":"破棄"},
+
+      {"source":"busy","event":"tick","status":"stay","action":"今回分をスキップ"},
+      {"source":"busy","event":"measured","target":"saving","exit":[1,0.5],"entry":[0,0.5],"offset":[0,-20]},
+      {"source":"busy","event":"saved","status":"stay","action":"破棄"},
+
+      {"source":"saving","event":"tick","status":"stay","action":"今回分をスキップ"},
+      {"source":"saving","event":"measured","status":"stay","action":"破棄"},
+      {"source":"saving","event":"saved","target":"cycle","exit":[0.5,1],"entry":[0.5,1],"points":[[776,212],[168,212]],"offset":[0,-18]},
+
+      {"source":"halt","event":"tick","status":"stay","action":"無視"},
+      {"source":"halt","event":"measured","status":"stay","action":"破棄"},
+      {"source":"halt","event":"saved","status":"stay","action":"破棄"},
+      {"source":"halt","event":"fault","status":"stay","action":"追加情報を記録"},
+      {"source":"halt","event":"recover","guard":"原因解消","target":"normal","action":"再初期化","exit":[0,0.5],"entry":[0.18584,1],"points":[[276,376]],"offset":[60,-20]},
+      {"source":"halt","event":"recover","guard":"未解消","status":"stay","action":"停止を継続"}
+    ]
+  }
+}

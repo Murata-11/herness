@@ -1,0 +1,37 @@
+{
+  "name": "計測スレッドの状態遷移　／　イベント駆動型",
+  "purpose": "開始や停止の依頼と完了通知を分け、イベントごとの処理と未確定の仕様を図と表で確認する。",
+  "tags": "状態 遷移 状態図 状態遷移 状態遷移図 状態遷移表 組込み 組み込み スレッド タスク 状態機械 アプリ アプリケーション イベント イベント駆動 イベントドリブン 計測 制御 要求 通知 常駐 未確定 遷移漏れ state transition table embedded thread task event driven fsm",
+  "question": "停止を依頼した後、いつ次の計測を始められるか",
+  "scope": "計測器からの通知を 1 件ずつ処理する。計測を停止した後も、スレッドは次の要求を待ち続ける。",
+  "stateMachine": {
+    "initial": "idle",
+    "states": [
+      {"id":"idle","label":"待機中","x":128,"y":24},
+      {"id":"busy","label":"計測中","x":760,"y":24},
+      {"id":"stopping","label":"停止処理中","x":760,"y":232}
+    ],
+    "events": [
+      {"id":"start","label":"開始要求"},
+      {"id":"measured","label":"計測完了"},
+      {"id":"stop","label":"停止要求"},
+      {"id":"stopped","label":"停止完了"}
+    ],
+    "transitions": [
+      {"source":"idle","event":"start","target":"busy","action":"計測を開始","exit":[1,0.25],"entry":[0,0.25],"offset":[0,-20]},
+      {"source":"idle","event":"measured","status":"stay","action":"破棄"},
+      {"source":"idle","event":"stop","status":"stay","action":"停止済みを通知"},
+      {"source":"idle","event":"stopped","status":"stay","action":"破棄"},
+
+      {"source":"busy","event":"start","status":"stay","action":"受付を拒否"},
+      {"source":"busy","event":"measured","target":"idle","action":"値を保存","exit":[0,0.75],"entry":[1,0.75],"offset":[0,20]},
+      {"source":"busy","event":"stop","target":"stopping","action":"停止を依頼","emphasis":true,"exit":[0.5,1],"entry":[0.5,0],"offset":[-108,0]},
+      {"source":"busy","event":"stopped","status":"stay","action":"破棄"},
+
+      {"source":"stopping","event":"start","status":"unknown","note":"保留または拒否"},
+      {"source":"stopping","event":"measured","status":"stay","action":"値を破棄"},
+      {"source":"stopping","event":"stop","status":"stay","action":"重複要求を無視"},
+      {"source":"stopping","event":"stopped","target":"idle","action":"停止を通知","exit":[0,0.5],"entry":[0.5,1],"points":[[224,276]],"offset":[82,-20]}
+    ]
+  }
+}

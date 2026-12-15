@@ -114,7 +114,7 @@ VIEWS = {
         "処理に参加する相手ごとにライフラインを置きます。",
     ),
     "state": (
-        "state 状態図 状態遷移 状態遷移図 ライフサイクル",
+        "state 状態図 状態遷移 状態遷移図 状態遷移表 ライフサイクル 状態機械 イベント駆動 ステートマシン fsm hsm rtos",
         ["state", "initial", "final"],
         ["flow"],
         "状態と、その状態を変えるイベントを区別します。",
@@ -394,18 +394,22 @@ def suggest(query, profile, *, context="", role="", limit=5, provider=None):
             key = entry["id"]
             if key.startswith(("aws-", "aws.")) and provider in ("azure", "gcp", "k8s"):
                 continue
-            # "flowchart" names both the family and the original rework example.
-            # Match the shared word through tags and rank variants by the task.
+            # Match a shared family name through tags. A more specific term
+            # should outrank the original template even with --context state.
             family, _, variant = key.partition("-")
-            is_flowchart = category == "template" and family == "flowchart"
-            fields = (variant if is_flowchart else key, entry["label"], entry["terms"])
+            family_match = category == "template" and family in ("flowchart", "state")
+            fields = (variant if family_match else key, entry["label"], entry["terms"])
             value = score(query, *fields) if query else 0
             scope = context if category == "template" else role
             if scope:
                 value += score(scope, *fields) * 0.65
             if category == "template":
-                if view and (key == view["id"] or (is_flowchart and view["id"] == "flowchart")):
+                if view and (key == view["id"] or (family_match and view["id"] == family)):
                     value += 18
+                if key == "state" and value:
+                    value += 2  # Preserve the generic lifecycle view.
+                if key == "state-event" and value:
+                    value += 1  # Break ties for embedded event models.
                 if key == "flowchart-merge" and value:
                     value += 2  # Default on a tie, below a single specific keyword.
                 if view and view["id"] in ("architecture", "network"):

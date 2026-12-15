@@ -1,0 +1,42 @@
+{
+  "name": "スレッドの実行状態　／　CMSIS-RTOS2",
+  "purpose": "OS の待ち解除から実行再開までを示し、アプリの状態と同時刻のスレッドの実行状態を比較する。",
+  "tags": "状態 遷移 状態図 状態遷移 状態遷移図 状態遷移表 スレッド タスク RTOS CMSIS CMSIS-RTOS2 OS 実行状態 実行可能 キュー 受信待ち 待ち解除 優先度 プリエンプション スケジューラ スケジューリング state thread task scheduling scheduler blocked ready running",
+  "question": "メッセージが届くと、すぐに処理が始まるか",
+  "scope": "単一コアで稼働中のスレッドに注目。生成・終了・明示的な中断は省く。通知の到着か時間満了で待ちが解ける。",
+  "stateMachine": {
+    "states": [
+      {"id":"ready","label":"READY","detail":"実行可能","x":116,"y":20,"w":200,"h":96},
+      {"id":"running","label":"RUNNING","detail":"実行中","x":756,"y":20,"w":200,"h":96},
+      {"id":"blocked","label":"BLOCKED","detail":"待ち","x":756,"y":232,"w":200,"h":96}
+    ],
+    "events": [
+      {"id":"dispatch","label":"スケジューラが選択"},
+      {"id":"preempt","label":"高優先度のスレッドに交代"},
+      {"id":"wait","label":"空のキューで受信待ち"},
+      {"id":"wake","label":"受信待ち解除"}
+    ],
+    "transitions": [
+      {"source":"ready","event":"dispatch","target":"running","exit":[1,0.25],"entry":[0,0.25],"offset":[0,-20]},
+      {"source":"ready","event":"preempt","status":"outside"},
+      {"source":"ready","event":"wait","status":"outside"},
+      {"source":"ready","event":"wake","status":"outside"},
+
+      {"source":"running","event":"dispatch","status":"outside"},
+      {"source":"running","event":"preempt","target":"ready","exit":[0,0.75],"entry":[1,0.75],"offset":[0,20]},
+      {"source":"running","event":"wait","target":"blocked","exit":[0.5,1],"entry":[0.5,0],"offset":[-112,0]},
+      {"source":"running","event":"wake","status":"outside"},
+
+      {"source":"blocked","event":"dispatch","status":"outside"},
+      {"source":"blocked","event":"preempt","status":"outside"},
+      {"source":"blocked","event":"wait","status":"outside"},
+      {"source":"blocked","event":"wake","target":"ready","exit":[0,0.5],"entry":[0.5,1],"points":[[216,280]],"offset":[82,-20]}
+    ],
+    "trace": [
+      {"label":"計測を開始し、受信待ちに入った","application":"計測中","state":"blocked"},
+      {"label":"通知が届いた。別のスレッドが実行中","application":"計測中","state":"ready"},
+      {"label":"実行に選ばれた。通知はまだ処理していない","application":"計測中","state":"running"},
+      {"label":"通知を処理して値を保存した直後","application":"待機中","state":"running"}
+    ]
+  }
+}

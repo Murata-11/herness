@@ -1,0 +1,39 @@
+{
+  "name": "通信スレッドの状態遷移　／　応答期限と再送",
+  "purpose": "読出し要求の期限、再送上限、古い応答を破棄する条件を図と表で確認する。",
+  "tags": "状態 遷移 状態図 状態遷移 状態遷移図 状態遷移表 通信 通信スレッド タイムアウト 再試行 再送 リトライ 応答待ち 応答期限 遅延応答 古い応答 プロトコル 要求ID 非同期 state timeout retry retries response request protocol retransmission",
+  "question": "再送後、前の要求に対する応答が届いたらどうするか",
+  "scope": "独自の読出し通信で同時に扱う要求は 1 件。送信ごとに新しい ID を使い、現在の ID の期限だけを扱う。",
+  "stateMachine": {
+    "initial": "idle",
+    "states": [
+      {"id":"idle","label":"受付待ち","x":112,"y":16,"w":192,"h":160},
+      {"id":"waiting","label":"応答待ち","x":704,"y":16,"w":216,"h":160},
+      {"id":"pause","label":"再送待ち","x":704,"y":312,"w":216,"h":72}
+    ],
+    "events": [
+      {"id":"request","label":"読み出し要求"},
+      {"id":"response","label":"応答"},
+      {"id":"timeout","label":"応答期限切れ"},
+      {"id":"retry","label":"再送時刻"}
+    ],
+    "transitions": [
+      {"source":"idle","event":"request","target":"waiting","action":"初回送信・残り 1 回","exit":[1,0.15],"entry":[0,0.15],"offset":[0,-19]},
+      {"source":"idle","event":"response","status":"stay","action":"破棄"},
+      {"source":"idle","event":"timeout","status":"stay","action":"破棄"},
+      {"source":"idle","event":"retry","status":"stay","action":"破棄"},
+
+      {"source":"waiting","event":"request","status":"stay","action":"受付を拒否"},
+      {"source":"waiting","event":"response","guard":"現 ID と一致","target":"idle","action":"成功を通知","exit":[0,0.5],"entry":[1,0.5],"offset":[0,-19]},
+      {"source":"waiting","event":"response","guard":"不一致","status":"stay","action":"破棄・期限を維持"},
+      {"source":"waiting","event":"timeout","guard":"残り 1 回","target":"pause","action":"残りを 0 回に設定","emphasis":true,"exit":[0.25,1],"entry":[0.25,0],"offset":[-122,0]},
+      {"source":"waiting","event":"timeout","guard":"残り 0 回","target":"idle","action":"失敗を通知","emphasis":true,"exit":[0,0.85],"entry":[1,0.85],"offset":[0,-19]},
+      {"source":"waiting","event":"retry","status":"stay","action":"破棄"},
+
+      {"source":"pause","event":"request","status":"stay","action":"受付を拒否"},
+      {"source":"pause","event":"response","status":"stay","action":"破棄"},
+      {"source":"pause","event":"timeout","status":"stay","action":"破棄"},
+      {"source":"pause","event":"retry","target":"waiting","action":"新 ID で再送","exit":[0.75,0],"entry":[0.75,1],"offset":[74,0]}
+    ]
+  }
+}
